@@ -2,6 +2,34 @@
 
 ## Unreleased
 
+## 0.8.5 — 2026-12-05
+
+### Fixed
+
+- **Nested map keys no longer overwrite top-level keys.** In frontmatter such as
+
+  ```yaml
+  type: Tool
+  input_schema:
+    type: object
+    required: [q]
+  ```
+
+  `okf-graph.py` treated each indented `key: value` as a top-level key, so
+  `type: object` replaced `type: Tool` and `validate --strict` failed with
+  `unknown type object`. Other nested keys (`required`, `fixed_usd`, `mode`)
+  leaked the same way. Indented keys outside `links:`, `rel:` and block lists
+  are now ignored by the flat parser.
+
+### How we found and checked it (methodology)
+
+- Found while moving okf-agent-graph's CI from okf-plugin v0.3.2 to the
+  current release: its sample `tools/web-search.md` failed strict validation.
+- A regression test (`test_frontmatter_nested_map_keys_stay_nested`) fails
+  without the fix and passes with it. The full okf-plugin suite and
+  `validate sample-okf --strict` pass, and okf-agent-graph's 36 tests pass
+  against this build.
+
 ## 0.8.4 — 2026-12-05
 
 ### Fixed
