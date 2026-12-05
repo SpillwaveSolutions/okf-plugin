@@ -411,11 +411,36 @@ def parse_frontmatter(text: str) -> dict[str, Any]:
     current: dict[str, str] | None = None
     # key whose value may turn out to be a block sequence (`tags:` then `- a`)
     pending_list_key: str | None = None
+    in_rel = False
+    rel_name: str | None = None
+    rel_map: dict[str, list[str]] = {}
 
     for raw in block.splitlines():
         line = raw.rstrip()
         stripped = line.strip()
         if not stripped or stripped.startswith("#"):
+            continue
+
+        # nested `rel:` map (rel: / <name>: / - /target.md), an alternate typed-link form
+        if in_rel:
+            if line[:1] in (" ", "\t"):
+                name = re.match(r"^([A-Za-z_][\w-]*):\s*(.*)$", stripped)
+                if name:
+                    rel_name = name.group(1)
+                    rel_map.setdefault(rel_name, [])
+                    val = name.group(2).strip().strip('"').strip("'")
+                    if val:
+                        rel_map[rel_name].append(val)
+                    continue
+                item = re.match(r"^-\s+(.*)$", stripped)
+                if item and rel_name:
+                    rel_map[rel_name].append(item.group(1).strip().strip('"').strip("'"))
+                    continue
+                continue
+            in_rel = False
+        if re.match(r"^rel:\s*$", line):
+            in_rel = True
+            rel_name = None
             continue
 
         # typed links list
@@ -498,6 +523,8 @@ def parse_frontmatter(text: str) -> dict[str, Any]:
         links.append(current)
     if links:
         meta["links"] = links
+    if rel_map:
+        meta["rel"] = rel_map
     return meta
 
 
@@ -594,9 +621,16 @@ def extract_frontmatter_links(
     meta: dict[str, Any], source: Path, bundle: Path, off_bundle: list[str] | None = None
 ) -> list[TypedEdge]:
     edges: list[TypedEdge] = []
-    for item in meta.get("links") or []:
-        if not isinstance(item, dict):
-            continue
+    items = [i for i in (meta.get("links") or []) if isinstance(i, dict)]
+    # Nested `rel:` map: {rel_name: [target, ...]}. Used to be dropped (and its
+    # keys leaked into top-level meta), so those edges never reached the graph.
+    rel_map = meta.get("rel")
+    if isinstance(rel_map, dict):
+        for name, targets in rel_map.items():
+            for tgt in targets if isinstance(targets, list) else [targets]:
+                if isinstance(tgt, str) and tgt.strip():
+                    items.append({"target": tgt.strip(), "rel": str(name)})
+    for item in items:
         target = item.get("target") or item.get("to") or item.get("href") or ""
         rel = (item.get("rel") or item.get("type") or "related_to").strip()
         if rel not in KNOWN_RELS:

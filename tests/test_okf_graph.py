@@ -92,6 +92,43 @@ def test_frontmatter_booleans_survive():
     assert meta["draft"] is False, meta
 
 
+REL_MAP_PAGE = (
+    "---\ntype: Meeting\ntitle: Planning sync\nrel:\n  decides:\n    - /decisions/use-queue.md\n"
+    "    - /decisions/drop-cron.md\n  follows_up: /meetings/kickoff.md\nlinks:\n"
+    "  - target: /features/checkout.md\n    rel: discusses\nstatus: active\n---\nbody\n"
+)
+
+
+def test_frontmatter_nested_rel_map_parses():
+    """A nested `rel:` map is an alternate typed-link form. Regression: its
+    relation names leaked into top-level meta and its targets were dropped."""
+    meta = g.parse_frontmatter(REL_MAP_PAGE)
+    assert meta["rel"] == {
+        "decides": ["/decisions/use-queue.md", "/decisions/drop-cron.md"],
+        "follows_up": ["/meetings/kickoff.md"],
+    }, meta
+    assert "decides" not in meta and "follows_up" not in meta, meta
+    assert meta["links"] == [{"target": "/features/checkout.md", "rel": "discusses"}], meta
+    assert meta["status"] == "active", meta
+
+
+def test_frontmatter_links_include_rel_map_edges():
+    with tempfile.TemporaryDirectory() as td:
+        bundle = Path(td)
+        for rel in ("decisions/use-queue.md", "decisions/drop-cron.md", "meetings/kickoff.md",
+                    "features/checkout.md"):
+            (bundle / rel).parent.mkdir(parents=True, exist_ok=True)
+            (bundle / rel).write_text("---\ntitle: x\n---\n")
+        src = bundle / "meetings" / "planning.md"
+        src.write_text(REL_MAP_PAGE)
+        edges = {(e.rel, e.target) for e in g.extract_frontmatter_links(g.parse_frontmatter(REL_MAP_PAGE), src, bundle)}
+        assert edges == {
+            ("discusses", "features/checkout.md"),
+            ("decides", "decisions/use-queue.md"),
+            ("decides", "decisions/drop-cron.md"),
+            ("follows_up", "meetings/kickoff.md"),
+        }, edges
+
 def test_normalize_target():
     with tempfile.TemporaryDirectory() as td:
         bundle = Path(td) / "bundle"
