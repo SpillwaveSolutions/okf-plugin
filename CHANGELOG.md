@@ -2,6 +2,40 @@
 
 ## Unreleased
 
+## 0.8.4 — 2026-12-05
+
+### Fixed
+
+- **Nested `rel:` maps.** Typed links written as a map
+
+  ```yaml
+  rel:
+    decides:
+      - /decisions/use-queue.md
+    follows_up: /meetings/kickoff.md
+  ```
+
+  were mis-parsed by `okf-graph.py`: each relation name (`decides`,
+  `follows_up`) became a top-level frontmatter key and the targets were lost,
+  so the graph, packs, backlinks and impact walks never saw those edges.
+  `parse_frontmatter` now reads the map into `meta["rel"]`, and
+  `extract_frontmatter_links` adds one typed edge per target alongside
+  `links:`. Same fix ships in project-knowledge-capture 0.10.2 and
+  system-architecture-capture 0.6.0.
+
+### How we found and checked it (methodology)
+
+- The second-brain retrieval lab (planning-board #344) loaded a real private
+  client PKC brain (not named; no content in this repo) and found 597 edges in
+  this form that readers dropped.
+- A synthetic fixture reproduces it. `test_frontmatter_nested_rel_map_parses`
+  and `test_frontmatter_links_include_rel_map_edges` fail on 0.8.3 and pass on
+  0.8.4; the full suite (57 tests) passes.
+- Retrieval scores on that brain (36 frozen questions, Haiku answers, blind
+  Sonnet judge) did not change with the fix alone. Following the restored
+  edges one extra hop was measured and not adopted: it cost 1.9x the tokens
+  and lowered recall@5 from 0.69 to 0.53. No default changed.
+
 ## 0.8.3 — 2026-11-05
 
 ### Fixed
