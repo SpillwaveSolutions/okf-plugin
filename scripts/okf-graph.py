@@ -496,6 +496,11 @@ def parse_frontmatter(text: str) -> dict[str, Any]:
             # no list materialized; the bare key keeps its empty-string value
             pending_list_key = None
 
+        # an indented `key: val` belongs to a nested map (`input_schema:` /
+        # `  type: object`); it must not overwrite a top-level key such as `type`
+        if line[:1] in (" ", "\t"):
+            continue
+
         if ":" not in stripped:
             continue
         key, _, val = stripped.partition(":")

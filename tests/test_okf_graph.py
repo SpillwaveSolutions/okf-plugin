@@ -112,6 +112,22 @@ def test_frontmatter_nested_rel_map_parses():
     assert meta["status"] == "active", meta
 
 
+def test_frontmatter_nested_map_keys_stay_nested():
+    """Regression: an indented key of a nested map (`input_schema:` then
+    `  type: object`) overwrote the top-level `type`, so strict validate
+    reported `unknown type object` on AGER Tool pages."""
+    page = (
+        "---\ntype: Tool\ntitle: Web search\ninput_schema:\n  type: object\n  required: [q]\n"
+        "  properties:\n    q: { type: string }\ncost:\n  fixed_usd: 0.002\ntags:\n  - search\n"
+        "status: active\n---\nbody\n"
+    )
+    meta = g.parse_frontmatter(page)
+    assert meta["type"] == "Tool", meta
+    assert meta["status"] == "active", meta
+    assert meta["tags"] == ["search"], meta
+    assert "required" not in meta and "fixed_usd" not in meta and "properties" not in meta, meta
+
+
 def test_frontmatter_links_include_rel_map_edges():
     with tempfile.TemporaryDirectory() as td:
         bundle = Path(td)
