@@ -96,11 +96,15 @@ fi
 # writers still produce E002 and E004 until #363 and #364 land, so failing here
 # would block routine curate runs. Set OKF_CONFORMANCE_ENFORCE=1 to fail on
 # errors in the touched file. A host without PyYAML skips this with a notice.
+# A baseline file (OKF_CONFORMANCE_BASELINE) keeps known errors from blocking.
 CONFORMANCE="$(dirname "$0")/../tools/okf-conformance/okf_conformance.py"
 if [[ -f "$CONFORMANCE" ]]; then
-  if [[ "${OKF_CONFORMANCE_ENFORCE:-0}" == "1" ]]; then
-    python3 "$CONFORMANCE" "$BUNDLE_ROOT" --file "$FILE"
-  else
-    python3 "$CONFORMANCE" "$BUNDLE_ROOT" --file "$FILE" --report-only
+  CONF_ARGS=("$BUNDLE_ROOT" --file "$FILE")
+  if [[ -n "${OKF_CONFORMANCE_BASELINE:-}" ]]; then
+    CONF_ARGS+=(--baseline "$OKF_CONFORMANCE_BASELINE")
   fi
+  if [[ "${OKF_CONFORMANCE_ENFORCE:-0}" != "1" ]]; then
+    CONF_ARGS+=(--report-only)
+  fi
+  python3 "$CONFORMANCE" "${CONF_ARGS[@]}"
 fi
