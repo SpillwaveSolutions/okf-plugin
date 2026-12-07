@@ -4,6 +4,13 @@
 
 ### Changed
 
+- **Typed edges need a body link (planning-board #369, OKF v0.3 section
+  6.1, AI-XF 6.4).** `validate` warns when a frontmatter `links` edge has no
+  plain body link to the same target, since OKF-only readers follow body
+  links. `--strict` gates it. The AI-XF key `to` is accepted wherever
+  `target` is, including the schema's `required` check, and `BaseConcept`
+  documents `to`. `substack_okf.py` writes both keys for the transition
+  release. sample-okf already mirrors every edge.
 - **Trust tiers follow OKF v0.3 (planning-board #365).** `okf-graph.py`
   derives each concept's tier with the section 5.3 rule: only `verified`
   events at or after `generated.at` count. Output carries `trust`

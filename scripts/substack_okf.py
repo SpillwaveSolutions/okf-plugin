@@ -325,12 +325,15 @@ def emit_article(bundle: Path, art: dict[str, Any], ts: str) -> None:
     if "T" not in ts_art:
         ts_art = ts_art + "T00:00:00Z"
 
+    # #369 transition: target and to carry the same path for one release.
     links_yaml = [
         f"  - target: /{type_path(atype)}",
+        f"    to: /{type_path(atype)}",
         "    rel: related_to",
     ]
     for s in subjects:
         links_yaml.append(f"  - target: /{subject_path(s)}")
+        links_yaml.append(f"    to: /{subject_path(s)}")
         links_yaml.append("    rel: related_to")
 
     desc = art.get("subtitle") or art.get("excerpt") or art["title"]

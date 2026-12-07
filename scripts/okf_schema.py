@@ -252,6 +252,9 @@ def _check_schema(
                         )
                         continue
                     for rk in item.get("required") or []:
+                        # #369 transition: AI-XF names the edge key `to`; either spelling holds the target.
+                        if rk == "target" and any(k in el for k in ("to", "href")):
+                            continue
                         if rk not in el:
                             issues.append(
                                 Issue(

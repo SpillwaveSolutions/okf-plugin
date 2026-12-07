@@ -87,7 +87,11 @@
         "properties": {
           "target": {
             "type": "string",
-            "description": "Absolute in-bundle path, e.g. /features/checkout.md, or federation:<name>:/path"
+            "description": "Absolute in-bundle path, e.g. /features/checkout.md, or federation:<name>:/path. During the #369 transition writers emit the same value as `to`; readers accept `target`, `to` or `href`, and either spelling satisfies `required`."
+          },
+          "to": {
+            "type": "string",
+            "description": "AI-XF section 6.1 name for the edge target. Same value as `target` during the #369 transition."
           },
           "rel": { "type": "string" }
         },

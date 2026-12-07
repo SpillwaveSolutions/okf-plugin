@@ -434,6 +434,8 @@ class Concept:
     # raw link targets that resolved outside the bundle — not edges, but
     # validate reports them instead of letting a typo'd ../../ disappear
     off_bundle: list[str] = field(default_factory=list)
+    # targets reached by a plain body link; an OKF-only reader sees only these (#369)
+    body_targets: list[str] = field(default_factory=list)
 
 
 def parse_frontmatter(text: str) -> dict[str, Any]:
@@ -740,6 +742,7 @@ def load_bundle(bundle: Path) -> dict[str, Concept]:
             outbound=[e.target for e in edges],
             edges=edges,
             off_bundle=off_bundle,
+            body_targets=[e.target for e in md_edges],
         )
         concepts[rel] = c
     # Drop outbound edges that do not resolve to loaded concepts (broken links
@@ -1347,9 +1350,19 @@ def cmd_validate(bundle: Path, strict: bool = False) -> int:
             issues.append(
                 {"severity": "warn", "path": rel, "message": f"link outside bundle → {t}"}
             )
+        body_targets = set(c.body_targets)
         for e in c.edges:
             if e.target not in concepts:
                 issues.append({"severity": "error", "path": rel, "message": f"broken link → {e.target}"})
+            elif e.source == "frontmatter" and e.target not in body_targets and c.path.name != "index.md":
+                # OKF-only readers follow body links, not frontmatter (OKF v0.3 6.1, AI-XF 6.4).
+                issues.append(
+                    {
+                        "severity": "warn",
+                        "path": rel,
+                        "message": f"typed edge has no body link → {e.target} (add it under ## Related)",
+                    }
+                )
             if e.source == "frontmatter" and e.rel not in KNOWN_RELS and e.rel != "links_to":
                 issues.append(
                     {
