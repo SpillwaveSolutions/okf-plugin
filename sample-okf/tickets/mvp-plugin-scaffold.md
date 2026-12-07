@@ -2,13 +2,15 @@
 type: Catalog
 title: MVP plugin scaffold
 description: Track delivery of okf-graph-eng v0.1 skills, hooks, sample OKF, and dual-host docs.
-tags: [ticket, mvp, worklog]
-timestamp: 2026-07-29T00:00:00Z
+tags:
+  - ticket
+  - mvp
+  - worklog
+timestamp: "2026-07-29T00:00:00Z"
 status: done
-external_id: 01KYQZ5E4X4XZ1XZ39FC4SKWBN
+external_id: "01KYQZ5E4X4XZ1XZ39FC4SKWBN"
 external_system: worklog
-worklog_id: 01KYQZ5E4X4XZ1XZ39FC4SKWBN
-verified: true
+worklog_id: "01KYQZ5E4X4XZ1XZ39FC4SKWBN"
 links:
   - target: /knowledge/plugin-architecture.md
     rel: tracks
@@ -16,6 +18,11 @@ links:
     rel: tracks
   - target: /decisions/single-claude-plugin.md
     rel: documents
+verified:
+  - by: okf-migrate/0.3
+    at: "2026-07-29T00:00:00Z"
+x-sbc-legacy:
+  verified: true
 ---
 
 # MVP plugin scaffold

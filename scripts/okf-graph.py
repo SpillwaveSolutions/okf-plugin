@@ -382,6 +382,41 @@ class TypedEdge:
     source: str = "markdown"  # markdown | frontmatter
 
 
+def _moment(value: Any) -> datetime | None:
+    text = str(value or "").strip()
+    if not text:
+        return None
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        text += "T00:00:00+00:00"
+    try:
+        moment = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return moment if moment.tzinfo else moment.replace(tzinfo=timezone.utc)
+
+
+def trust_tier(meta: dict[str, Any]) -> str:
+    """OKF v0.3 section 5.3. Only verified events at or after generated.at count.
+
+    A boolean `verified` (OKF v0.2) carries no event, so it reads as
+    unverified. Second Brain Core's okf_migrate.py converts it.
+    """
+    gen = meta.get("generated")
+    gen_at = _moment(gen.get("at")) if isinstance(gen, dict) else None
+    events = meta.get("verified")
+    current = []
+    for event in events if isinstance(events, list) else []:
+        if not isinstance(event, dict) or not event.get("by") or not event.get("at"):
+            continue
+        at = _moment(event["at"])
+        if at is None or (gen_at is not None and at < gen_at):
+            continue
+        current.append(str(event["by"]))
+    if any(by.startswith("human:") for by in current):
+        return "human-reviewed"
+    return "machine-confirmed" if current else "unverified"
+
+
 @dataclass
 class Concept:
     path: Path
@@ -390,6 +425,8 @@ class Concept:
     type: str = ""
     status: str = ""
     verified: bool = False
+    # OKF v0.3 section 5.3 tier: unverified, machine-confirmed, human-reviewed.
+    trust: str = "unverified"
     tags: list[str] = field(default_factory=list)
     meta: dict[str, Any] = field(default_factory=dict)
     outbound: list[str] = field(default_factory=list)
@@ -492,6 +529,16 @@ def parse_frontmatter(text: str) -> dict[str, Any]:
             if kv and line[:1] in (" ", "\t") and isinstance(seq, list) and seq and isinstance(seq[-1], dict):
                 # indented continuation field of the current map item
                 seq[-1][kv.group(1)] = (kv.group(2) or "").strip().strip('"').strip("'")
+                continue
+            # a one-level map under the bare key (`generated:` / `  by: x`,
+            # OKF v0.3 section 5.2). Deeper lines are skipped below.
+            current_map = meta.get(pending_list_key)
+            if kv and re.match(r"^  \S", line) and (current_map == "" or isinstance(current_map, dict)):
+                if not isinstance(current_map, dict):
+                    meta[pending_list_key] = current_map = {}
+                current_map[kv.group(1)] = (kv.group(2) or "").strip().strip('"').strip("'")
+                continue
+            if isinstance(current_map, dict) and line[:1] in (" ", "\t"):
                 continue
             # no list materialized; the bare key keeps its empty-string value
             pending_list_key = None
@@ -686,7 +733,8 @@ def load_bundle(bundle: Path) -> dict[str, Concept]:
             title=str(meta.get("title") or path.stem),
             type=str(meta.get("type") or ("Index" if path.name == "index.md" else "Unknown")),
             status=str(meta.get("status") or ""),
-            verified=bool(meta.get("verified", False)),
+            verified=trust_tier(meta) != "unverified",
+            trust=trust_tier(meta),
             tags=list(meta.get("tags") or []) if isinstance(meta.get("tags"), list) else [],
             meta=meta,
             outbound=[e.target for e in edges],
@@ -804,6 +852,7 @@ def enrich_nodes(concepts: dict[str, Concept], items: list[dict[str, Any]]) -> l
                 "type": c.type,
                 "status": c.status,
                 "verified": c.verified,
+                "trust": c.trust,
                 "criticality": criticality_of(c),
             }
         )
@@ -846,6 +895,7 @@ def cmd_impact(bundle: Path, concept: str) -> int:
             "title": concepts[target].title,
             "type": concepts[target].type,
             "verified": concepts[target].verified,
+            "trust": concepts[target].trust,
             "status": concepts[target].status,
         },
         "inbound": inbound,
@@ -987,6 +1037,7 @@ def cmd_subgraph(bundle: Path, concept: str, hops: int) -> int:
                         "title": concepts[n].title,
                         "type": concepts[n].type,
                         "verified": concepts[n].verified,
+                        "trust": concepts[n].trust,
                         "criticality": criticality_of(concepts[n]),
                     }
                     for n in nodes
@@ -1138,7 +1189,7 @@ def render_html(
 
     node_rows = "\n".join(
         f"<tr><td>{e(concepts[n].title)}</td><td><code>{e(n)}</code></td>"
-        f"<td>{e(concepts[n].type)}</td><td>{'yes' if concepts[n].verified else 'no'}</td></tr>"
+        f"<td>{e(concepts[n].type)}</td><td>{e(concepts[n].trust)}</td></tr>"
         for n in nodes
     )
     edge_rows = "\n".join(
@@ -1182,7 +1233,7 @@ generated {stamp}</p>
 
 <h2>Concepts</h2>
 <table>
-<thead><tr><th>Title</th><th>Path</th><th>Type</th><th>Verified</th></tr></thead>
+<thead><tr><th>Title</th><th>Path</th><th>Type</th><th>Trust</th></tr></thead>
 <tbody>
 {node_rows}
 </tbody>
@@ -1242,6 +1293,7 @@ def cmd_graph(bundle: Path, fmt: str, focus: str | None, hops: int) -> int:
                             "title": concepts[n].title,
                             "type": concepts[n].type,
                             "verified": concepts[n].verified,
+                            "trust": concepts[n].trust,
                         }
                         for n in nodes
                     ],

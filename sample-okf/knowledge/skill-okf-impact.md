@@ -2,10 +2,17 @@
 type: Catalog
 title: okf-impact skill
 description: Key differentiator — transitive impact / blast-radius analysis over OKF concepts.
-tags: [skill, impact, playbook]
-timestamp: 2026-07-29T00:00:00Z
+tags:
+  - skill
+  - impact
+  - playbook
+timestamp: "2026-07-29T00:00:00Z"
 status: active
-verified: true
+verified:
+  - by: okf-migrate/0.3
+    at: "2026-07-29T00:00:00Z"
+x-sbc-legacy:
+  verified: true
 ---
 
 # okf-impact skill

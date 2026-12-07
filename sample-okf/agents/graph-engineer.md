@@ -3,10 +3,11 @@ type: Catalog
 title: Graph Engineer
 description: Specialist agent for OKF impact analysis, multi-hop reasoning, progressive disclosure, and dual-graph curation.
 resource: agents/graph-engineer.md
-tags: [agent, graph-engineering]
-timestamp: 2026-07-29T00:00:00Z
+tags:
+  - agent
+  - graph-engineering
+timestamp: "2026-07-29T00:00:00Z"
 status: active
-verified: true
 links:
   - target: /agents/skill-runner.md
     rel: routes_to
@@ -20,6 +21,11 @@ links:
     rel: uses
   - target: /workflows/plugin-maintenance.md
     rel: implements
+verified:
+  - by: okf-migrate/0.3
+    at: "2026-07-29T00:00:00Z"
+x-sbc-legacy:
+  verified: true
 ---
 
 # Graph Engineer

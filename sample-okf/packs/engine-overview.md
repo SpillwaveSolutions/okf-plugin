@@ -2,9 +2,7 @@
 type: ContextPack
 title: Engine overview pack
 description: Hop-capped, outbound-only view of the graph engine sample (Catalog + ContextPack).
-timestamp: 2026-08-24T00:00:00Z
-generated: true
-verified: true
+timestamp: "2026-08-24T00:00:00Z"
 status: active
 links:
   - target: /knowledge/plugin-architecture.md
@@ -13,6 +11,12 @@ links:
     rel: related_to
   - target: /knowledge/tool-okf-graph-py.md
     rel: uses
+verified:
+  - by: okf-migrate/0.3
+    at: "2026-08-24T00:00:00Z"
+x-sbc-legacy:
+  generated: true
+  verified: true
 ---
 
 # Engine overview pack

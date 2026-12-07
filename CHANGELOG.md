@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+### Changed
+
+- **Trust tiers follow OKF v0.3 (planning-board #365).** `okf-graph.py`
+  derives each concept's tier with the section 5.3 rule: only `verified`
+  events at or after `generated.at` count. Output carries `trust`
+  (`unverified`, `machine-confirmed`, `human-reviewed`) beside `verified`,
+  which now means "a current event exists". A boolean `verified: true`
+  (OKF v0.2) carries no event and reads as unverified; Second Brain Core's
+  `okf_migrate.py` converts it. The HTML map shows the tier.
+- **Schema:** `BaseConcept` types `generated` as `{by, at}` and `verified`
+  as a list of `{by, at}` events.
+- **Parser:** a one-level map under a bare key (`generated:` / `  by: x`)
+  is read as a mapping. Deeper lines are still skipped.
+- **sample-okf (#364, #365):** folder `index.md` pages have no frontmatter,
+  and `verified: true` became a current event by `okf-migrate/0.3`, with the
+  original kept under `x-sbc-legacy`. The OKF validator reports no E004.
+
 ## 0.8.5 — 2026-12-05
 
 ### Fixed

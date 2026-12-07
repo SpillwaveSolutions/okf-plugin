@@ -2,10 +2,16 @@
 type: Catalog
 title: Skill catalog
 description: Inventory of okf-graph-eng skills and when they activate.
-tags: [skills, catalog]
-timestamp: 2026-07-29T00:00:00Z
+tags:
+  - skills
+  - catalog
+timestamp: "2026-07-29T00:00:00Z"
 status: active
-verified: true
+verified:
+  - by: okf-migrate/0.3
+    at: "2026-07-29T00:00:00Z"
+x-sbc-legacy:
+  verified: true
 ---
 
 # Skill catalog

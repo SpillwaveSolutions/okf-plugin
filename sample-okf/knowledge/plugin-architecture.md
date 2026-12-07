@@ -2,10 +2,16 @@
 type: Catalog
 title: Plugin architecture
 description: Layout and runtime model of the okf-graph-eng Claude Code / Grok Build plugin.
-tags: [architecture, plugin]
-timestamp: 2026-07-29T00:00:00Z
+tags:
+  - architecture
+  - plugin
+timestamp: "2026-07-29T00:00:00Z"
 status: active
-verified: true
+verified:
+  - by: okf-migrate/0.3
+    at: "2026-07-29T00:00:00Z"
+x-sbc-legacy:
+  verified: true
 ---
 
 # Plugin architecture

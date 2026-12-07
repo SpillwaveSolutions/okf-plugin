@@ -2,10 +2,12 @@
 type: Catalog
 title: Impact-first change
 description: Before editing a concept, compute blast radius and produce an ordered update plan.
-tags: [workflow, harness, impact]
-timestamp: 2026-07-29T00:00:00Z
+tags:
+  - workflow
+  - harness
+  - impact
+timestamp: "2026-07-29T00:00:00Z"
 status: active
-verified: true
 links:
   - target: /knowledge/skill-okf-impact.md
     rel: uses
@@ -15,6 +17,11 @@ links:
     rel: routes_to
   - target: /shared/harness-session.md
     rel: uses
+verified:
+  - by: okf-migrate/0.3
+    at: "2026-07-29T00:00:00Z"
+x-sbc-legacy:
+  verified: true
 ---
 
 # Impact-first change
