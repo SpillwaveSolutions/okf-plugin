@@ -6,7 +6,17 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 HOOK="$ROOT/scripts/okf-hook-validate.sh"
 python3 -c 'import yaml' 2>/dev/null || { echo "skip: PyYAML not installed"; exit 0; }
-FILE="$ROOT/sample-okf/agents/index.md"   # carries a baselined E004 today
+# A throwaway bundle with one known E004: a folder index.md that carries
+# frontmatter. sample-okf has none left since #364, so the test makes its own.
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+mkdir -p "$TMP/bundle/agents"
+printf -- '---\ntype: Catalog\nokf_version: "0.3"\ntitle: Hook test\n---\n\n# Hook test\n' > "$TMP/bundle/index.md"
+printf -- '---\ntitle: Agents\n---\n\n# Agents\n' > "$TMP/bundle/agents/index.md"
+BUNDLE="$(cd "$TMP/bundle" && pwd)"
+FILE="$BUNDLE/agents/index.md"
+BASELINE="$TMP/baseline.json"
+printf '{"bundles": {"%s": {"errors": ["agents/index.md E004"], "warnings": []}}}\n' "$BUNDLE" > "$BASELINE"
 payload="{\"tool_input\":{\"file_path\":\"$FILE\"}}"
 cd "$ROOT"
 
@@ -18,7 +28,7 @@ if echo "$payload" | OKF_CONFORMANCE_ENFORCE=1 bash "$HOOK" >/dev/null 2>&1; the
   echo "FAIL: enforced hook should fail on an error in the touched file"; exit 1
 fi
 
-echo "$payload" | OKF_CONFORMANCE_ENFORCE=1 OKF_CONFORMANCE_BASELINE="$ROOT/okf-baseline.json" bash "$HOOK" >/dev/null 2>&1 \
+echo "$payload" | OKF_CONFORMANCE_ENFORCE=1 OKF_CONFORMANCE_BASELINE="$BASELINE" bash "$HOOK" >/dev/null 2>&1 \
   || { echo "FAIL: a baselined error should not block"; exit 1; }
 
 echo "ok: hook conformance step"
