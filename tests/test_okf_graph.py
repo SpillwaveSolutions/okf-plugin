@@ -901,3 +901,29 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+def test_typed_edge_without_body_link_warns_and_to_key_is_read():
+    """#369: OKF-only readers follow body links, so a frontmatter edge with no
+    body mirror is a warning. The AI-XF `to` key is read like `target`."""
+    with tempfile.TemporaryDirectory() as td:
+        bundle = Path(td) / "b"
+        bundle.mkdir()
+        (bundle / "index.md").write_text("# Root\n\n[a](/a.md) [b](/b.md) [c](/c.md)\n")
+        (bundle / "a.md").write_text(
+            "---\ntitle: A\ntype: Reference\nlinks:\n  - to: /b.md\n    rel: depends_on\n"
+            "  - target: /c.md\n    to: /c.md\n    rel: related_to\n---\n\n# A\n\n## Related\n\n"
+            "- related_to: [c](/c.md)\n"
+        )
+        (bundle / "b.md").write_text("---\ntitle: B\ntype: Reference\n---\n# B\n")
+        (bundle / "c.md").write_text("---\ntitle: C\ntype: Reference\n---\n# C\n")
+        code, out = run_script("validate", str(bundle))
+        missing = [i for i in out["issues"] if "no body link" in i["message"]]
+        assert [(i["path"], i["severity"]) for i in missing] == [("a.md", "warn")], out["issues"]
+        assert "/b.md" in missing[0]["message"] or "b.md" in missing[0]["message"]
+        assert not [i for i in out["issues"] if "missing `target`" in i["message"]], out["issues"]
+        _, edges = run_script("edges", str(bundle), "--rel", "depends_on")
+        assert "b.md" in json.dumps(edges), edges
+        (bundle / "a.md").write_text((bundle / "a.md").read_text() + "- depends_on: [b](/b.md)\n")
+        _, out = run_script("validate", str(bundle))
+        assert not [i for i in out["issues"] if "no body link" in i["message"]], out["issues"]
