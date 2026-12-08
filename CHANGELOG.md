@@ -4,6 +4,13 @@
 
 ### Changed
 
+- **Derived-signal pack ranking, opt-in (planning-board #370).** With
+  `OKF_RANK=derived`, `pack` ranks the neighborhood by trust tier,
+  freshness (an unparseable `stale_after` is never fresh), inbound
+  `supports`/`evidenced_by`, open `contradicts`, then `confidence`, before
+  the node cut. Pack JSON reports `rank` and, when derived, the signals.
+  `scripts/okf_rank.py` is vendored from second-brain-core. Default
+  ranking is unchanged until the retrieval lab measures a gain.
 - **Typed edges need a body link (planning-board #369, OKF v0.3 section
   6.1, AI-XF 6.4).** `validate` warns when a frontmatter `links` edge has no
   plain body link to the same target, since OKF-only readers follow body

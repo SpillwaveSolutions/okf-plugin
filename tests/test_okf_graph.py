@@ -927,3 +927,29 @@ def test_typed_edge_without_body_link_warns_and_to_key_is_read():
         (bundle / "a.md").write_text((bundle / "a.md").read_text() + "- depends_on: [b](/b.md)\n")
         _, out = run_script("validate", str(bundle))
         assert not [i for i in out["issues"] if "no body link" in i["message"]], out["issues"]
+
+
+def test_pack_derived_rank_is_opt_in_and_reports_signals():
+    """#370: OKF_RANK=derived ranks on tier/freshness/support before the node cut."""
+    import os
+    with tempfile.TemporaryDirectory() as td:
+        bundle = Path(td) / "b"
+        bundle.mkdir()
+        (bundle / "index.md").write_text("# Root\n\n[r](/r.md)\n")
+        links = "".join(f"  - target: /n{i}.md\n    rel: related_to\n" for i in range(3))
+        body = "".join(f"- [n{i}](/n{i}.md)\n" for i in range(3))
+        (bundle / "r.md").write_text(f"---\ntitle: R\ntype: Reference\nlinks:\n{links}---\n# R\n\n{body}")
+        (bundle / "n0.md").write_text("---\ntitle: A first\ntype: Reference\nstale_after: never\n---\n# A\n")
+        (bundle / "n1.md").write_text("---\ntitle: B second\ntype: Reference\n---\n# B\n")
+        (bundle / "n2.md").write_text(
+            "---\ntitle: C third\ntype: Reference\ngenerated:\n  by: a/b\n  at: \"2026-01-01T00:00:00Z\"\n"
+            "verified:\n  - by: human:x\n    at: \"2026-01-02T00:00:00Z\"\n---\n# C\n")
+        _, default = run_script("pack", str(bundle), "r.md", "--max-nodes", "2")
+        assert default["rank"] == "default" and "signals" not in default
+        env = {**os.environ, "OKF_RANK": "derived"}
+        proc = subprocess.run([sys.executable, str(SCRIPT), "pack", str(bundle), "r.md", "--max-nodes", "2"],
+                              capture_output=True, text=True, cwd=REPO, env=env)
+        derived = json.loads(proc.stdout)
+        assert derived["rank"] == "derived"
+        assert derived["included"][1] == "n2.md", derived["included"]
+        assert derived["signals"]["n2.md"]["tier"] == "human-reviewed"

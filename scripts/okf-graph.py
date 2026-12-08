@@ -36,6 +36,10 @@ try:
     from okf_schema import load_default_registry  # type: ignore
 except ImportError:  # pragma: no cover — always present next to this file
     load_default_registry = None  # type: ignore
+try:
+    import okf_rank  # type: ignore  # shared with second-brain-core (#370)
+except ImportError:  # pragma: no cover — always present next to this file
+    okf_rank = None  # type: ignore
 
 
 def find_rg() -> str | None:
@@ -1081,10 +1085,26 @@ def cmd_pack(bundle: Path, concept: str, hops: int, max_nodes: int, undirected: 
         x["id"] for x in bfs_closure(target, graph, hops=hops) if x["id"] in concepts
     ]
 
+    # #370: OKF_RANK=derived ranks on trust tier, freshness, support and open
+    # contradictions, with confidence only as a tie-breaker. Off by default.
+    signals = None
+    if okf_rank is not None and okf_rank.enabled():
+        rank_edges = [(n, e.target, e.rel) for n, c in concepts.items() for e in c.edges if e.source == "frontmatter"]
+        counts = okf_rank.inbound_counts(rank_edges)
+        signals = {n: okf_rank.signals(concepts[n].meta, concepts[n].trust, counts.get(n)) for n in neighborhood
+                   if n in concepts}
+
     def score(nid: str) -> tuple:
         c = concepts.get(nid)
         if c is None:
             return (9, 9, 9, nid)
+        if signals is not None:
+            return (
+                0 if nid == target else 1,
+                okf_rank.rank_key(signals[nid]),
+                0 if c.type in HIGH_IMPACT_TYPES else 1,
+                c.title.lower(),
+            )
         # prefer verified high-impact, keep root first
         return (
             0 if nid == target else 1,
@@ -1153,7 +1173,10 @@ def cmd_pack(bundle: Path, concept: str, hops: int, max_nodes: int, undirected: 
         "excluded": excluded,
         "edges": edges,
         "markdown": pack_md,
+        "rank": "derived" if signals is not None else "default",
     }
+    if signals is not None:
+        payload["signals"] = {n: signals[n] for n in read_order if n in signals}
     print(json.dumps(payload, indent=2))
     return 0
 
