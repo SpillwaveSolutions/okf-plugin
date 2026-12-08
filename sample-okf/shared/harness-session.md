@@ -2,10 +2,16 @@
 type: Catalog
 title: Harness session
 description: Cross-agent scratchpad for a graph-engineering harness run (goal, findings, open questions, artifacts).
-tags: [state, harness]
-timestamp: 2026-07-29T00:00:00Z
+tags:
+  - state
+  - harness
+timestamp: "2026-07-29T00:00:00Z"
 status: active
-verified: true
+verified:
+  - by: okf-migrate/0.3
+    at: "2026-07-29T00:00:00Z"
+x-sbc-legacy:
+  verified: true
 ---
 
 # Harness session

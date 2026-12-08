@@ -31,8 +31,21 @@
       "type": "string",
       "description": "Free string. Domain plugins may recommend enums; unknown values warn, never error."
     },
-    "verified": { "type": "boolean" },
-    "generated": { "type": "boolean" },
+    "verified": {
+      "type": "array",
+      "description": "OKF v0.3 section 5.2: review events. Only events at or after generated.at are current (section 5.3). Only a human session writes by: human:<id>.",
+      "items": {
+        "type": "object",
+        "required": ["by", "at"],
+        "properties": { "by": { "type": "string" }, "at": { "type": "string" } }
+      }
+    },
+    "generated": {
+      "type": "object",
+      "description": "OKF v0.3 section 5.2: who produced this meaning and when. at moves only when the meaning changes.",
+      "required": ["by"],
+      "properties": { "by": { "type": "string" }, "at": { "type": "string" } }
+    },
     "wiki_key": { "type": "string" },
     "truth_state": {
       "type": "string",

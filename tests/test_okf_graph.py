@@ -343,7 +343,7 @@ def test_graph_json_shape():
     assert out["focus"] is None and out["hops"] is None, out
     assert out["nodes"] and out["edges"], out
     for n in out["nodes"]:
-        assert set(n) == {"id", "title", "type", "verified"}, n
+        assert set(n) == {"id", "title", "type", "verified", "trust"}, n
     ids = {n["id"] for n in out["nodes"]}
     for e in out["edges"]:
         assert set(e) == {"from", "to", "rel"}, e
@@ -515,6 +515,32 @@ def test_strict_rejects_unknown_types():
         assert unknown_s and unknown_s[0]["severity"] == "error", sout["issues"]
 
 
+def test_trust_tier_follows_okf_v03_rule():
+    """planning-board #365: only events at or after generated.at count."""
+    gen = {"by": "a/b", "at": "2026-02-01T00:00:00Z"}
+    assert g.trust_tier({"verified": True}) == "unverified"
+    assert g.trust_tier({"generated": gen}) == "unverified"
+    after = {"by": "x/y", "at": "2026-02-02T00:00:00Z"}
+    assert g.trust_tier({"generated": gen, "verified": [after]}) == "machine-confirmed"
+    human_before = {"by": "human:rick", "at": "2026-01-31T00:00:00Z"}
+    assert g.trust_tier({"generated": gen, "verified": [human_before]}) == "unverified"
+    human_after = {"by": "human:rick", "at": "2026-02-01T00:00:00Z"}
+    assert g.trust_tier({"generated": gen, "verified": [after, human_after]}) == "human-reviewed"
+    assert g.trust_tier({"verified": [{"by": "x/y"}]}) == "unverified"
+
+
+def test_review_before_content_change_escalates_impact():
+    with tempfile.TemporaryDirectory() as td:
+        b = Path(td)
+        (b / "index.md").write_text('---\nokf_version: "0.3"\ntitle: T\n---\n# T\n')
+        (b / "w.md").write_text(
+            "---\ntype: Workflow\ntitle: W\ngenerated:\n  by: a/b\n  at: '2026-02-01T00:00:00Z'\n"
+            "verified:\n  - by: human:rick\n    at: '2026-01-01T00:00:00Z'\n---\n# W\n"
+        )
+        c = g.load_bundle(b)["w.md"]
+        assert (c.verified, c.trust) == (False, "unverified"), c
+
+
 def test_sample_okf_uses_only_owned_types():
     """Engine sample may contain Catalog and ContextPack only."""
     concepts = g.load_bundle(REPO / "sample-okf")
@@ -523,6 +549,9 @@ def test_sample_okf_uses_only_owned_types():
         rel: c.type
         for rel, c in concepts.items()
         if c.type not in allowed and rel != "log.md"
+        # OKF v0.3 section 8: folder indexes have no frontmatter; the
+        # reader names them Index (planning-board #364).
+        and not (c.path.name == "index.md" and c.type == "Index")
     }
     assert not leaked, leaked
 

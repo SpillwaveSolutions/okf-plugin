@@ -3,9 +3,16 @@ type: Catalog
 title: Ship as one Claude Code plugin
 description: Deliver okf-graph-eng as a single Claude Code plugin so Grok Build gets zero-config compatibility.
 status: accepted
-tags: [decision, adr, packaging]
-timestamp: 2026-07-29T00:00:00Z
-verified: true
+tags:
+  - decision
+  - adr
+  - packaging
+timestamp: "2026-07-29T00:00:00Z"
+verified:
+  - by: okf-migrate/0.3
+    at: "2026-07-29T00:00:00Z"
+x-sbc-legacy:
+  verified: true
 ---
 
 # Ship as one Claude Code plugin

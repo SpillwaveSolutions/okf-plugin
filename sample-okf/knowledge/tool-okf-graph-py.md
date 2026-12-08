@@ -2,10 +2,17 @@
 type: Catalog
 title: okf-graph.py
 description: Bundled Python fallback for impact, subgraph, validate, and orphan detection when okfcli is unavailable.
-tags: [tool, cli, python]
-timestamp: 2026-07-29T00:00:00Z
+tags:
+  - tool
+  - cli
+  - python
+timestamp: "2026-07-29T00:00:00Z"
 status: active
-verified: true
+verified:
+  - by: okf-migrate/0.3
+    at: "2026-07-29T00:00:00Z"
+x-sbc-legacy:
+  verified: true
 ---
 
 # okf-graph.py
