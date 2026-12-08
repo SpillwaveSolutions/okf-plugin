@@ -1,15 +1,7 @@
 {
   "bundles": {
     "sample-okf": {
-      "errors": [
-        "agents/index.md E004",
-        "decisions/index.md E004",
-        "knowledge/index.md E004",
-        "packs/index.md E004",
-        "shared/index.md E004",
-        "tickets/index.md E004",
-        "workflows/index.md E004"
-      ],
+      "errors": [],
       "warnings": [
         "agents/graph-engineer.md W104",
         "agents/graph-engineer.md W105",
