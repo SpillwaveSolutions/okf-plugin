@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- The core schema registry declares `okf_version: "0.3"` (planning-board
+  #368); its schemas carry the v0.3 trust and lifecycle shapes since 0.9.0.
+  `sample-okf` and the Substack integration writer still declare `"0.2"`:
+  they keep v0.2 `status` words and `generated: true`, so declaring 0.3
+  there waits for their own migration.
+
 ## 0.9.0 — 2026-12-08
 
 OKF v0.3 release. What changes for you:

@@ -1,7 +1,7 @@
 {
   "name": "okf-core-concept-schemas",
   "version": "2.0.0",
-  "okf_version": "0.2",
+  "okf_version": "0.3",
   "schema_version": 2,
   "description": "Base OKF envelope plus the two infrastructure nouns this plugin owns: Catalog and ContextPack. Domain nouns live in PKC, SAC, DEKC, and AGER.",
   "base": "BaseConcept.schema.json",
