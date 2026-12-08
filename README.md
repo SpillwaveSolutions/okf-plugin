@@ -8,7 +8,7 @@ Works in **Claude Code**, **Grok Build** (zero-config), **Cursor**, **Codex**, *
 |---|---|
 | **Plugin name** | `okf-graph-eng` |
 | **Repo** | [SpillwaveSolutions/okf-plugin](https://github.com/SpillwaveSolutions/okf-plugin) |
-| **Version** | 0.8.5 |
+| **Version** | 0.9.0 |
 | **License** | MIT |
 | **Nouns this plugin owns** | `Catalog`, `ContextPack` |
 
