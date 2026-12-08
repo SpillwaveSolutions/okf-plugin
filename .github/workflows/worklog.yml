@@ -24,6 +24,8 @@ jobs:
       # releases; its test does not get to be ungated too.
       - name: curate hook tests
         run: bash tests/test_okf_curate.sh
+      - name: hook conformance step (planning-board#367)
+        run: pip install pyyaml && bash tests/test_okf_hook_conformance.sh
       - name: sample bundle stays valid
         run: python3 scripts/okf-graph.py validate sample-okf --strict
       # commit-msg's own MERGE_HEAD check doesn't exist post-hoc in a CI

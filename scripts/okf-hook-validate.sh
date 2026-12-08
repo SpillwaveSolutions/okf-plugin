@@ -90,3 +90,21 @@ else
   # understands typed edges. Fail-closed: propagate the validator exit code.
   python3 "$(dirname "$0")/okf-graph.py" validate "$BUNDLE_ROOT"
 fi
+
+# OKF's own v0.3 validator (planning-board#367), pinned in tools/okf-conformance.
+# It reports findings for the touched file only. Report-only for now: our own
+# writers still produce E002 and E004 until #363 and #364 land, so failing here
+# would block routine curate runs. Set OKF_CONFORMANCE_ENFORCE=1 to fail on
+# errors in the touched file. A host without PyYAML skips this with a notice.
+# A baseline file (OKF_CONFORMANCE_BASELINE) keeps known errors from blocking.
+CONFORMANCE="$(dirname "$0")/../tools/okf-conformance/okf_conformance.py"
+if [[ -f "$CONFORMANCE" ]]; then
+  CONF_ARGS=("$BUNDLE_ROOT" --file "$FILE")
+  if [[ -n "${OKF_CONFORMANCE_BASELINE:-}" ]]; then
+    CONF_ARGS+=(--baseline "$OKF_CONFORMANCE_BASELINE")
+  fi
+  if [[ "${OKF_CONFORMANCE_ENFORCE:-0}" != "1" ]]; then
+    CONF_ARGS+=(--report-only)
+  fi
+  python3 "$CONFORMANCE" "${CONF_ARGS[@]}"
+fi
