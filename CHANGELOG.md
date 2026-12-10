@@ -10,9 +10,14 @@
   The `okf-init-graph` template declares "0.3" with a license, the
   maintain and validate skills point at "0.3", the core schema registry
   says "0.3", and `ContextPack.generated` takes the v0.3 `{by, at}` shape.
-  A test pins the declaration. The conformance baseline drops 35 fixed
-  entries. The Substack integration writer still writes v0.2 and is left
-  for its own change.
+  A test pins the declaration. The conformance baseline drops all 33
+  entries it held (33 to 0). The Substack integration writer
+  (`scripts/substack_okf.py`) now emits a v0.3 bundle: a root with
+  `okf_version: "0.3"` and `license: MIT`, `generated: {by, at}`, status
+  `stable`, quoted timestamps, `sources` entries with a `resource`, and
+  folder indexes without frontmatter. A synthetic emit passes the validator
+  in `--strict` mode. The `okf-author` skill now asks for `generated: {by,
+  at}` instead of `generated: true`. CI now runs `tests/test_okf_schema.py`.
 
 ## 0.9.0 — 2026-12-08
 

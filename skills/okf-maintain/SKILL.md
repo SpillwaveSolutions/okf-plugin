@@ -1,6 +1,6 @@
 ---
 name: okf-maintain
-description: Curate OKF bundles — indexes, log.md, drift detection, broken links, orphan cleanup, staleness, and v0.1 to v0.2 migration. Use when the graph feels messy, catalogs are out of date, links break, content is stale, or the user asks to maintain, curate, or migrate an OKF bundle.
+description: Curate OKF bundles — indexes, log.md, drift detection, broken links, orphan cleanup, staleness, and migration to OKF v0.3. Use when the graph feels messy, catalogs are out of date, links break, content is stale, or the user asks to maintain, curate, or migrate an OKF bundle.
 ---
 
 # OKF Maintain / Curate
@@ -34,7 +34,7 @@ Keep the knowledge graph healthy and reviewable. This plugin owns Catalog + Cont
    - Regenerate index listings from directory contents
    - Append log entries for performed maintenance
    - Fix obvious relative→absolute link rewrites **only with confirmation** if many files change
-5. For migrations v0.1 → v0.2:
+5. For migrations from v0.1 or v0.2 to v0.3:
    - Set `okf_version: "0.3"` on the root index only when every file conforms (the validator reports no errors and no W119)
    - Ensure absolute-link convention is documented
    - Add `catalogs/`, `knowledge/`, `packs/` only if missing

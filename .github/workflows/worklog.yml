@@ -22,6 +22,9 @@ jobs:
         run: python3 tests/test_okf_graph.py -q
       # The post-edit hook shipped configured-but-never-firing for two
       # releases; its test does not get to be ungated too.
+      # Schema pack and OKF v0.3 declaration tests (planning-board#368).
+      - name: schema and declaration tests
+        run: python3 tests/test_okf_schema.py
       - name: curate hook tests
         run: bash tests/test_okf_curate.sh
       - name: hook conformance step (planning-board#367)

@@ -13,7 +13,7 @@ Author OKF concept files that the graph engine can pack and impact-analyze.
 2. Include `description` and `timestamp` (ISO-8601) when you have them.
 3. **Nouns this plugin owns:** `Catalog`, `ContextPack`.
 4. Unknown types fall back to BaseConcept for **read-only** envelope parsing. That fallback does **not** authorize a write. `validate --strict` rejects unknown types. Domain nouns must be authored by the plugin that owns them.
-5. For derived or agent-generated content, set `generated: true` and populate `sources`.
+5. For derived or agent-generated content, set `generated` to a mapping with `by` (the actor, such as `claude-code/<name>`) and `at` (a quoted ISO-8601 time), and list each input under `sources` as an entry with a `resource` (OKF v0.3 sections 5.1 and 5.2). Never write `generated: true`.
 6. Use **absolute** Markdown links: `[Label](/path/to/concept.md)`.
 7. After writing, offer to run validation and, for high-degree nodes, impact analysis.
 
