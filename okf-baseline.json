@@ -2,41 +2,7 @@
   "bundles": {
     "sample-okf": {
       "errors": [],
-      "warnings": [
-        "agents/graph-engineer.md W104",
-        "agents/graph-engineer.md W105",
-        "agents/graph-engineer.md W119",
-        "agents/skill-runner.md W104",
-        "agents/skill-runner.md W105",
-        "agents/skill-runner.md W119",
-        "decisions/single-claude-plugin.md W104",
-        "decisions/single-claude-plugin.md W105",
-        "knowledge/okf-conventions.md W104",
-        "knowledge/okf-conventions.md W105",
-        "knowledge/plugin-architecture.md W104",
-        "knowledge/plugin-architecture.md W105",
-        "knowledge/skill-catalog.md W104",
-        "knowledge/skill-catalog.md W105",
-        "knowledge/skill-okf-impact.md W104",
-        "knowledge/skill-okf-impact.md W105",
-        "knowledge/skill-okf-query.md W104",
-        "knowledge/skill-okf-query.md W105",
-        "knowledge/skill-okf-validate.md W104",
-        "knowledge/skill-okf-validate.md W105",
-        "knowledge/tool-okf-graph-py.md W104",
-        "knowledge/tool-okf-graph-py.md W105",
-        "packs/engine-overview.md W102",
-        "packs/engine-overview.md W104",
-        "packs/engine-overview.md W105",
-        "shared/harness-session.md W104",
-        "shared/harness-session.md W105",
-        "tickets/mvp-plugin-scaffold.md W104",
-        "tickets/mvp-plugin-scaffold.md W105",
-        "workflows/impact-first-change.md W104",
-        "workflows/impact-first-change.md W105",
-        "workflows/plugin-maintenance.md W104",
-        "workflows/plugin-maintenance.md W105"
-      ]
+      "warnings": []
     }
   },
   "validator": "open-knowledge-format/open-knowledge-format@527e81aff55992be21507e97004286789126f88c"

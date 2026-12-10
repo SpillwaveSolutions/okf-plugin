@@ -16,7 +16,7 @@ Keep the knowledge graph healthy and reviewable. This plugin owns Catalog + Cont
 5. **Staleness** — nodes past `stale_after` or long-unchanged high-degree concepts.
 6. **Trust gaps** — schema-declared high-impact types (`x-impact: high` on the owning plugin) with `verified: false`.
 7. **Frontmatter completeness** — `type`, `title`, `description`, `timestamp`.
-8. **Migration** — if `okf_version` is missing or `0.1`, plan upgrade to `0.2`. Noun split (0.8 family): follow `docs/user_guide/noun-ownership-migration.md` — install owning plugins first; retype only DEKC pipeline `Workflow` → `IngestionJob`; do not invent domain nouns here.
+8. **Migration** — if `okf_version` is missing, `0.1` or `0.2`, plan the upgrade to `0.3` with second-brain-core's one-pass `okf_migrate.py`, which declares `"0.3"` only once no file is held. Noun split (0.8 family): follow `docs/user_guide/noun-ownership-migration.md` — install owning plugins first; retype only DEKC pipeline `Workflow` → `IngestionJob`; do not invent domain nouns here.
 
 ## Process
 
@@ -35,7 +35,7 @@ Keep the knowledge graph healthy and reviewable. This plugin owns Catalog + Cont
    - Append log entries for performed maintenance
    - Fix obvious relative→absolute link rewrites **only with confirmation** if many files change
 5. For migrations v0.1 → v0.2:
-   - Set `okf_version: "0.2"` on root index
+   - Set `okf_version: "0.3"` on the root index only when every file conforms (the validator reports no errors and no W119)
    - Ensure absolute-link convention is documented
    - Add `catalogs/`, `knowledge/`, `packs/` only if missing
    - Do not seed AgentNode / Workflow / TicketLink catalogs (those belong to AGER / PKC)

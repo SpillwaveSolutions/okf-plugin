@@ -6,7 +6,7 @@ tags:
   - okf
   - conventions
 timestamp: "2026-07-29T00:00:00Z"
-status: active
+status: stable
 verified:
   - by: okf-migrate/0.3
     at: "2026-07-29T00:00:00Z"

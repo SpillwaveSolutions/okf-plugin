@@ -206,3 +206,20 @@ if __name__ == "__main__":
             failed += 1
             print(f"FAIL {fn.__name__}: {exc}")
     raise SystemExit(1 if failed else 0)
+
+
+def test_368_okf_0_3_is_declared_where_this_plugin_writes_it():
+    """#368: the sample root, the init template and the registry declare "0.3", quoted, with a license."""
+    for rel in ("sample-okf/index.md", "skills/okf-init-graph/templates/index-root.md"):
+        text = (REPO / rel).read_text()
+        assert 'okf_version: "0.3"\n' in text, rel
+        assert "\nlicense: MIT\n" in text, rel
+    assert json.loads((REPO / "schemas/okf-concepts/registry.json").read_text())["okf_version"] == "0.3"
+    pack = json.loads((REPO / "schemas/okf-concepts/ContextPack.schema.json").read_text())
+    assert pack["properties"]["generated"]["type"] == "object"
+
+
+def test_368_sample_okf_is_strictly_conformant():
+    out = subprocess.run([sys.executable, str(REPO / "tools/okf-conformance/validate.py"), "--strict",
+                          str(REPO / "sample-okf")], capture_output=True, text=True)
+    assert out.returncode == 0, out.stdout + out.stderr

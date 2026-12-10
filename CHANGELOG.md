@@ -2,11 +2,17 @@
 
 ## Unreleased
 
-- The core schema registry declares `okf_version: "0.3"` (planning-board
-  #368); its schemas carry the v0.3 trust and lifecycle shapes since 0.9.0.
-  `sample-okf` and the Substack integration writer still declare `"0.2"`:
-  they keep v0.2 `status` words and `generated: true`, so declaring 0.3
-  there waits for their own migration.
+- Declare OKF v0.3 (planning-board #368). `sample-okf` declares
+  `okf_version: "0.3"` with `license: MIT` and passes the validator in
+  `--strict` mode: it was migrated with second-brain-core's one-pass
+  `okf_migrate.py` (status words to `stable`, edges with `to`), and its two
+  agent `resource` paths no longer rely on the v0.2 bundle-root fallback.
+  The `okf-init-graph` template declares "0.3" with a license, the
+  maintain and validate skills point at "0.3", the core schema registry
+  says "0.3", and `ContextPack.generated` takes the v0.3 `{by, at}` shape.
+  A test pins the declaration. The conformance baseline drops 35 fixed
+  entries. The Substack integration writer still writes v0.2 and is left
+  for its own change.
 
 ## 0.9.0 — 2026-12-08
 

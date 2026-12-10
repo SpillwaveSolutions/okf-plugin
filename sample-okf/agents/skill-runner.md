@@ -2,13 +2,12 @@
 type: Catalog
 title: Skill Runner
 description: Host-side agent role that loads and executes OKF graph-eng skills (init, author, impact, validate, etc.).
-resource: agents/skill-runner.md
 tags:
   - agent
   - skills
   - host
 timestamp: "2026-07-29T00:00:00Z"
-status: active
+status: stable
 verified:
   - by: okf-migrate/0.3
     at: "2026-07-29T00:00:00Z"

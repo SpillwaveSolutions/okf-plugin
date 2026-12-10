@@ -29,7 +29,7 @@ Create a ready-to-use OKF bundle for **graph engineering** (validate, impact, Co
     └── index.md      # type: Catalog (ContextPack outputs land here)
 ```
 
-3. Write root `index.md` with `okf_version: "0.2"`, `type: Catalog`, and a one-line description of the bundle.
+3. Write root `index.md` with `okf_version: "0.3"` (quoted), a `license` (SPDX id, default MIT), `type: Catalog`, and a one-line description of the bundle.
 4. Do **not** seed `AgentNode`, `Workflow`, `DecisionRecord`, or `TicketLink`. Those nouns are owned by AGER and PKC.
 5. Optionally seed one Catalog page and one empty ContextPack stub. Do not seed unknown types — `--strict` rejects them. BaseConcept fallback is read-only.
 6. Initialize `log.md` with today’s date (ISO) and “Bundle created for OKF graph engine”.

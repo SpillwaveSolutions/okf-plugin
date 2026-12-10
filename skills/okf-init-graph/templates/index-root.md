@@ -1,8 +1,9 @@
 ---
-okf_version: "0.2"
+okf_version: "0.3"
 title: OKF Graph Bundle
 description: Dual knowledge graph and agent/harness graph for this repository.
-timestamp: {{TIMESTAMP}}
+license: MIT
+timestamp: "{{TIMESTAMP}}"
 ---
 
 # {{TITLE}}

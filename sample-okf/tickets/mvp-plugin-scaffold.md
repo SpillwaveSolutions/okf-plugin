@@ -7,16 +7,19 @@ tags:
   - mvp
   - worklog
 timestamp: "2026-07-29T00:00:00Z"
-status: done
+status: stable
 external_id: "01KYQZ5E4X4XZ1XZ39FC4SKWBN"
 external_system: worklog
 worklog_id: "01KYQZ5E4X4XZ1XZ39FC4SKWBN"
 links:
   - target: /knowledge/plugin-architecture.md
+    to: /knowledge/plugin-architecture.md
     rel: tracks
   - target: /workflows/plugin-maintenance.md
+    to: /workflows/plugin-maintenance.md
     rel: tracks
   - target: /decisions/single-claude-plugin.md
+    to: /decisions/single-claude-plugin.md
     rel: documents
 verified:
   - by: okf-migrate/0.3
