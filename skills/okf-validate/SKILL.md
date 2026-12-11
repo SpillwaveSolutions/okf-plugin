@@ -1,6 +1,6 @@
 ---
 name: okf-validate
-description: Validate OKF v0.2 conformance and graph quality — orphans, connectivity, staleness, unverified high-impact nodes, broken links, missing frontmatter. Use when checking bundle health, before commits/PRs, after bulk edits, or when the user asks if the OKF graph is valid.
+description: Validate OKF v0.3 conformance and graph quality — orphans, connectivity, staleness, unverified high-impact nodes, broken links, missing frontmatter. Use when checking bundle health, before commits/PRs, after bulk edits, or when the user asks if the OKF graph is valid.
 ---
 
 # OKF Validate
@@ -13,7 +13,7 @@ Confirm the bundle is structurally sound (OKF-oriented conventions) and graph-qu
 
 ### Conformance (structural)
 
-- Root `index.md` present; prefer `okf_version: "0.2"`
+- Root `index.md` present, declaring `okf_version: "0.3"` as a quoted string with a `license`
 - Concept files use YAML frontmatter starting with `---`
 - Required-ish fields: `type`, `title` (warn if missing on non-index files)
 - `log.md` present (warn if missing)

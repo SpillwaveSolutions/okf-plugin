@@ -2,24 +2,30 @@
 type: Catalog
 title: Graph Engineer
 description: Specialist agent for OKF impact analysis, multi-hop reasoning, progressive disclosure, and dual-graph curation.
-resource: agents/graph-engineer.md
+resource: https://github.com/SpillwaveSolutions/okf-plugin/blob/main/agents/graph-engineer.md
 tags:
   - agent
   - graph-engineering
 timestamp: "2026-07-29T00:00:00Z"
-status: active
+status: stable
 links:
   - target: /agents/skill-runner.md
+    to: /agents/skill-runner.md
     rel: routes_to
   - target: /knowledge/skill-okf-impact.md
+    to: /knowledge/skill-okf-impact.md
     rel: uses
   - target: /knowledge/skill-okf-query.md
+    to: /knowledge/skill-okf-query.md
     rel: uses
   - target: /knowledge/skill-okf-validate.md
+    to: /knowledge/skill-okf-validate.md
     rel: uses
   - target: /shared/harness-session.md
+    to: /shared/harness-session.md
     rel: uses
   - target: /workflows/plugin-maintenance.md
+    to: /workflows/plugin-maintenance.md
     rel: implements
 verified:
   - by: okf-migrate/0.3

@@ -1,5 +1,29 @@
 # Changelog
 
+## Unreleased
+
+- Declare OKF v0.3 (planning-board #368). `sample-okf` declares
+  `okf_version: "0.3"` with `license: MIT` and passes the validator in
+  `--strict` mode: it was migrated with second-brain-core's one-pass
+  `okf_migrate.py` (status words to `stable`, edges with `to`), and its two
+  agent `resource` paths no longer rely on the v0.2 bundle-root fallback.
+  The `okf-init-graph` template declares "0.3" with a license, the
+  maintain and validate skills point at "0.3", the core schema registry
+  says "0.3", and `ContextPack.generated` takes the v0.3 `{by, at}` shape.
+  A test pins the declaration. The conformance baseline drops all 33
+  entries it held (33 to 0). The Substack integration writer
+  (`scripts/substack_okf.py`) now emits a v0.3 bundle: a root with
+  `okf_version: "0.3"` and `license: MIT`, `generated: {by, at}`, status
+  `stable`, quoted timestamps, `sources` entries with a `resource`, and
+  folder indexes without frontmatter. A synthetic emit passes the validator
+  in `--strict` mode. The `okf-author` skill now asks for `generated: {by,
+  at}` instead of `generated: true`. CI now runs `tests/test_okf_schema.py`.
+- Upgrade note (#368 review 3): a legacy `ContextPack` that still says
+  `generated: true` now gets a "wrong type" warning, so `okf-graph.py
+  validate --strict` fails on it. Rewrite it as `generated: {by, at}`, or run
+  second-brain-core's `okf_migrate.py apply`, which converts the flag when
+  the file has an author and a timestamp and holds it otherwise.
+
 ## 0.9.0 — 2026-12-08
 
 OKF v0.3 release. What changes for you:

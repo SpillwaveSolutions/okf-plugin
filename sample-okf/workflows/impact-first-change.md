@@ -7,15 +7,19 @@ tags:
   - harness
   - impact
 timestamp: "2026-07-29T00:00:00Z"
-status: active
+status: stable
 links:
   - target: /knowledge/skill-okf-impact.md
+    to: /knowledge/skill-okf-impact.md
     rel: uses
   - target: /knowledge/skill-okf-query.md
+    to: /knowledge/skill-okf-query.md
     rel: uses
   - target: /agents/graph-engineer.md
+    to: /agents/graph-engineer.md
     rel: routes_to
   - target: /shared/harness-session.md
+    to: /shared/harness-session.md
     rel: uses
 verified:
   - by: okf-migrate/0.3

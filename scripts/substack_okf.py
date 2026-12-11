@@ -2,7 +2,7 @@
 """Local integration test: Substack archive → OKF graph → okf-graph.py checks.
 
 Pulls articles from rickhigh.substack.com, classifies by type/subject, emits an
-OKF v0.2 bundle under integration/ (gitignored), and verifies the plugin CLI.
+OKF v0.3 bundle under integration/ (gitignored), and verifies the plugin CLI.
 
 Usage:
   python3 scripts/substack_okf.py run --limit 20
@@ -28,6 +28,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SOURCE = "https://rickhigh.substack.com"
 DEFAULT_OUT = REPO_ROOT / "integration"
 GRAPH_PY = REPO_ROOT / "scripts" / "okf-graph.py"
+# OKF v0.3 section 5.2: generated is {by, at}; this script is the actor.
+GENERATOR = "okf-plugin/substack-okf"
 
 ARTICLE_TYPES = frozenset({"news", "tutorial", "guide", "one-off"})
 
@@ -347,11 +349,13 @@ type: Reference
 title: {yaml_quote(art['title'])}
 description: {yaml_quote(str(desc)[:240])}
 tags: [{tag_s}]
-timestamp: {ts_art}
-status: active
-verified: false
-generated: true
-sources: [{art['url']}]
+timestamp: "{ts_art}"
+status: stable
+generated:
+  by: {GENERATOR}
+  at: "{ts}"
+sources:
+  - resource: {art['url']}
 article_type: {atype}
 subjects: [{subjects_s}]
 links:
@@ -394,10 +398,11 @@ type: Reference
 title: {yaml_quote(title)}
 description: {yaml_quote(f'Article type hub: {title} ({len(members)} articles)')}
 tags: [type-hub, {atype}]
-timestamp: {ts}
-status: active
-verified: false
-generated: true
+timestamp: "{ts}"
+status: stable
+generated:
+  by: {GENERATOR}
+  at: "{ts}"
 ---
 
 # {title}
@@ -428,10 +433,11 @@ type: Reference
 title: {yaml_quote(title)}
 description: {yaml_quote(f'Subject hub: {title} ({len(members)} articles)')}
 tags: [subject-hub, {subject}]
-timestamp: {ts}
-status: active
-verified: false
-generated: true
+timestamp: "{ts}"
+status: stable
+generated:
+  by: {GENERATOR}
+  at: "{ts}"
 ---
 
 # {title}
@@ -510,15 +516,7 @@ def cmd_emit(out_root: Path) -> int:
     )
     write(
         bundle / "knowledge" / "index.md",
-        f"""---
-type: Index
-title: Knowledge catalog
-description: Articles, type hubs, and subject hubs from Substack integration sample.
-timestamp: {ts}
-tags: [index, knowledge]
----
-
-# Knowledge catalog
+        f"""# Knowledge catalog
 
 Integration sample derived from [{source}]({source}).
 
@@ -543,12 +541,13 @@ Integration sample derived from [{source}]({source}).
 type: AgentNode
 title: Content Librarian
 description: Classifies Substack articles into OKF type and subject hubs and keeps the graph consistent.
-resource: agents/content-librarian.md
+resource: /agents/content-librarian.md
 tags: [agent, integration]
-timestamp: {ts}
-status: active
-verified: false
-generated: true
+timestamp: "{ts}"
+status: stable
+generated:
+  by: {GENERATOR}
+  at: "{ts}"
 links:
   - target: /workflows/curate-substack.md
     rel: implements
@@ -590,15 +589,7 @@ classify by type/subject, emit concept files, and validate the graph.
     )
     write(
         bundle / "agents" / "index.md",
-        f"""---
-type: Index
-title: Agents
-description: Harness agents for the Substack integration sample.
-timestamp: {ts}
-tags: [index, agents]
----
-
-# Agents
+        f"""# Agents
 
 - [Content Librarian](/agents/content-librarian.md)
 """,
@@ -612,10 +603,11 @@ type: Workflow
 title: Curate Substack into OKF
 description: Fetch, classify, emit, and validate Substack articles as an OKF graph.
 tags: [workflow, harness, integration]
-timestamp: {ts}
-status: active
-verified: false
-generated: true
+timestamp: "{ts}"
+status: stable
+generated:
+  by: {GENERATOR}
+  at: "{ts}"
 links:
   - target: /agents/content-librarian.md
     rel: routes_to
@@ -650,15 +642,7 @@ Local integration workflow exercised by `scripts/substack_okf.py`.
     )
     write(
         bundle / "workflows" / "index.md",
-        f"""---
-type: Index
-title: Workflows
-description: Harness workflows for the Substack integration sample.
-timestamp: {ts}
-tags: [index, workflows]
----
-
-# Workflows
+        f"""# Workflows
 
 - [Curate Substack into OKF](/workflows/curate-substack.md)
 """,
@@ -668,12 +652,15 @@ tags: [index, workflows]
     write(
         bundle / "index.md",
         f"""---
-okf_version: "0.2"
+okf_version: "0.3"
 title: Substack Integration OKF Bundle
 description: Local integration sample — Hightower AI Harness Engineering articles as knowledge + harness graph.
-timestamp: {ts}
+license: MIT
+timestamp: "{ts}"
 tags: [okf, integration, substack]
-generated: true
+generated:
+  by: {GENERATOR}
+  at: "{ts}"
 ---
 
 # Substack Integration OKF Bundle

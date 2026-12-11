@@ -195,6 +195,66 @@ def test_mixed_fixture_validates():
     assert out["error_count"] == 0, out["issues"]
 
 
+def test_368_okf_0_3_is_declared_where_this_plugin_writes_it():
+    """#368: the sample root, the init template and the registry declare "0.3", quoted, with a license."""
+    for rel in ("sample-okf/index.md", "skills/okf-init-graph/templates/index-root.md"):
+        text = (REPO / rel).read_text()
+        assert 'okf_version: "0.3"\n' in text, rel
+        assert "\nlicense: MIT\n" in text, rel
+    assert json.loads((REPO / "schemas/okf-concepts/registry.json").read_text())["okf_version"] == "0.3"
+    pack = json.loads((REPO / "schemas/okf-concepts/ContextPack.schema.json").read_text())
+    assert pack["properties"]["generated"]["type"] == "object"
+
+
+def test_368_review3_legacy_context_pack_generated_flag_is_flagged():
+    """#368 review 3: a legacy ContextPack with generated: true is reported; {by, at} is clean.
+
+    validate --strict gates on warnings, so a legacy pack fails it until it is migrated.
+    """
+    reg = load_default_registry()
+    legacy = reg.validate_frontmatter({"type": "ContextPack", "title": "x", "generated": True})
+    assert any("generated" in i.message for i in legacy), legacy
+    current = reg.validate_frontmatter(
+        {"type": "ContextPack", "title": "x", "generated": {"by": "okf/pack", "at": "2026-01-01T00:00:00Z"}},
+        strict=True,
+    )
+    assert not any("generated" in i.message for i in current), current
+
+
+def test_368_sample_okf_is_strictly_conformant():
+    out = subprocess.run([sys.executable, str(REPO / "tools/okf-conformance/validate.py"), "--strict",
+                          str(REPO / "sample-okf")], capture_output=True, text=True)
+    assert out.returncode == 0, out.stdout + out.stderr
+
+
+def test_368_substack_integration_bundle_declares_0_3_and_conforms():
+    """#368 review 2: the Substack integration writer emits a strictly conformant v0.3 bundle.
+
+    Synthetic articles only, no network: emit reads a cached articles.json.
+    """
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp)
+        (out / "substack").mkdir()
+        articles = [
+            {"id": i, "slug": f"synthetic-{i}", "title": title, "url": f"https://example.invalid/p/synthetic-{i}",
+             "post_date": f"2026-11-0{i + 1}T10:00:00+00:00", "subtitle": "Synthetic fixture", "excerpt": "Fixture"}
+            for i, title in enumerate(["CrewAI tutorial: build a crew", "AI News: harness engineering week",
+                                       "Guide to AgentCore on Bedrock", "OKF graph engineering one-off"])
+        ]
+        (out / "substack" / "articles.json").write_text(json.dumps({"articles": articles}))
+        emit = subprocess.run([sys.executable, str(REPO / "scripts/substack_okf.py"), "emit", "--out", str(out)],
+                              capture_output=True, text=True)
+        assert emit.returncode == 0, emit.stdout + emit.stderr
+        bundle = out / "substack-okf"
+        root = (bundle / "index.md").read_text()
+        assert 'okf_version: "0.3"\n' in root and "\nlicense: MIT\n" in root
+        check = subprocess.run([sys.executable, str(REPO / "tools/okf-conformance/validate.py"), "--strict",
+                                str(bundle)], capture_output=True, text=True)
+        assert check.returncode == 0, check.stdout + check.stderr
+
+
 if __name__ == "__main__":
     tests = [v for k, v in globals().items() if k.startswith("test_")]
     failed = 0

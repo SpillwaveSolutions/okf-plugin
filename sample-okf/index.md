@@ -1,9 +1,10 @@
 ---
 type: Catalog
-okf_version: "0.2"
+okf_version: "0.3"
 title: OKF Graph Engineering Plugin
 description: Self-describing OKF bundle that documents the okf-graph-eng engine with Catalog and ContextPack only.
-timestamp: 2026-07-29T00:00:00Z
+license: MIT
+timestamp: "2026-07-29T00:00:00Z"
 tags: [okf, plugin, meta]
 ---
 

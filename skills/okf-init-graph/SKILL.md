@@ -19,17 +19,17 @@ Create a ready-to-use OKF bundle for **graph engineering** (validate, impact, Co
 
 ```
 .okf/
-├── index.md          # type: Catalog
+├── index.md          # root: frontmatter with okf_version "0.3", type: Catalog
 ├── log.md
 ├── catalogs/
-│   └── index.md      # type: Catalog
+│   └── index.md      # plain Markdown listing, no frontmatter
 ├── knowledge/
-│   └── index.md      # type: Catalog
+│   └── index.md      # plain Markdown listing, no frontmatter
 └── packs/
-    └── index.md      # type: Catalog (ContextPack outputs land here)
+    └── index.md      # plain Markdown listing (ContextPack outputs land here)
 ```
 
-3. Write root `index.md` with `okf_version: "0.2"`, `type: Catalog`, and a one-line description of the bundle.
+3. Write root `index.md` with `okf_version: "0.3"` (quoted), a `license` (SPDX id, default MIT), `type: Catalog`, and a one-line description of the bundle.
 4. Do **not** seed `AgentNode`, `Workflow`, `DecisionRecord`, or `TicketLink`. Those nouns are owned by AGER and PKC.
 5. Optionally seed one Catalog page and one empty ContextPack stub. Do not seed unknown types — `--strict` rejects them. BaseConcept fallback is read-only.
 6. Initialize `log.md` with today’s date (ISO) and “Bundle created for OKF graph engine”.
@@ -42,8 +42,8 @@ Create a ready-to-use OKF bundle for **graph engineering** (validate, impact, Co
 ## Rules
 
 - Do **not** invent domain content beyond scaffolding.
-- Every concept file needs YAML frontmatter with at least `type`, `title`.
-- Keep subdirectory `index.md` files as `type: Catalog`.
+- Every concept file needs YAML frontmatter with at least `type`, `title`. Subdirectory `index.md` files are not concepts.
+- Subdirectory `index.md` files are plain Markdown (a heading and a list of links) with **no frontmatter**. OKF v0.3 section 8 reserves frontmatter for the root `index.md`; the validator reports E004 otherwise.
 - If the target already has OKF content, merge carefully—do not overwrite existing concepts without confirmation.
 
 ## Templates
