@@ -206,6 +206,21 @@ def test_368_okf_0_3_is_declared_where_this_plugin_writes_it():
     assert pack["properties"]["generated"]["type"] == "object"
 
 
+def test_368_review3_legacy_context_pack_generated_flag_is_flagged():
+    """#368 review 3: a legacy ContextPack with generated: true is reported; {by, at} is clean.
+
+    validate --strict gates on warnings, so a legacy pack fails it until it is migrated.
+    """
+    reg = load_default_registry()
+    legacy = reg.validate_frontmatter({"type": "ContextPack", "title": "x", "generated": True})
+    assert any("generated" in i.message for i in legacy), legacy
+    current = reg.validate_frontmatter(
+        {"type": "ContextPack", "title": "x", "generated": {"by": "okf/pack", "at": "2026-01-01T00:00:00Z"}},
+        strict=True,
+    )
+    assert not any("generated" in i.message for i in current), current
+
+
 def test_368_sample_okf_is_strictly_conformant():
     out = subprocess.run([sys.executable, str(REPO / "tools/okf-conformance/validate.py"), "--strict",
                           str(REPO / "sample-okf")], capture_output=True, text=True)

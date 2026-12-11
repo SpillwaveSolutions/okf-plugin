@@ -11,7 +11,7 @@ Keep the knowledge graph healthy and reviewable. This plugin owns Catalog + Cont
 
 1. **Broken links** — every Markdown link to a `.md` target resolves inside the bundle.
 2. **Orphans** — concepts with no inbound or outbound edges (except intentional roots).
-3. **Index drift** — subdirectory `index.md` catalogs (`type: Catalog`) list actual children.
+3. **Index drift** — subdirectory `index.md` listings list actual children. In OKF v0.3 folder indexes carry no frontmatter; only the bundle root has it.
 4. **Log hygiene** — `log.md` has recent entries for structural changes.
 5. **Staleness** — nodes past `stale_after` or long-unchanged high-degree concepts.
 6. **Trust gaps** — schema-declared high-impact types (`x-impact: high` on the owning plugin) with `verified: false`.
@@ -35,7 +35,7 @@ Keep the knowledge graph healthy and reviewable. This plugin owns Catalog + Cont
    - Append log entries for performed maintenance
    - Fix obvious relative→absolute link rewrites **only with confirmation** if many files change
 5. For migrations from v0.1 or v0.2 to v0.3:
-   - Set `okf_version: "0.3"` on the root index only when every file conforms (the validator reports no errors and no W119)
+   - Set `okf_version: "0.3"` on the root index only when every file conforms: the root has a `license` (SPDX id, MIT for Spillwave bundles), and `python3 tools/okf-conformance/validate.py --strict <bundle>` runs clean (no errors, no W119)
    - Ensure absolute-link convention is documented
    - Add `catalogs/`, `knowledge/`, `packs/` only if missing
    - Do not seed AgentNode / Workflow / TicketLink catalogs (those belong to AGER / PKC)

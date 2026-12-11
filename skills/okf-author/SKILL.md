@@ -35,7 +35,7 @@ If the user asks to author an `AgentNode`, load AGER. If they ask for a `TicketL
 2. Choose a stable path/slug.
 3. Fill frontmatter from `templates/knowledge.md` (or Catalog/ContextPack).
 4. Write a concise body with absolute links.
-5. Update parent `index.md` catalog entry if one exists (`type: Catalog`).
+5. Update the parent folder `index.md` listing if one exists (OKF v0.3 folder indexes carry no frontmatter).
 6. Append a one-line entry to `log.md`.
 7. Validate (prefer `okf validate`; fallback `okf-graph.py validate`).
 
