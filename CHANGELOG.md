@@ -2,6 +2,43 @@
 
 ## Unreleased
 
+## 0.9.1 — 2026-12-16
+
+OKF v0.3 declaration release (planning-board #368). What changes for you:
+
+- **This plugin now writes OKF v0.3.** `sample-okf`, the `okf-init-graph`
+  template, and the core schema registry declare `okf_version: "0.3"` with
+  `license: MIT`, and `sample-okf` passes the validator in `--strict` mode.
+- **The Substack writer emits v0.3 bundles.** `scripts/substack_okf.py`
+  writes a v0.3 root, `generated: {by, at}`, status `stable`, and folder
+  indexes without frontmatter.
+- **`okf-author` asks for `generated: {by, at}`** instead of
+  `generated: true`, and the maintain skill names the 0.3 gate: a root
+  `license` plus a clean `validate.py --strict` run.
+- **Legacy packs need a rewrite.** A `ContextPack` that still says
+  `generated: true` now warns, so `okf-graph.py validate --strict` fails on
+  it until you migrate it (see the upgrade note below).
+
+### Methodology
+
+- **New tests pin the change.** `tests/test_okf_schema.py` gains four #368
+  tests: the declaration (sample root, init template, registry and the
+  `ContextPack.generated` object shape), the legacy `generated: true`
+  warning, `sample-okf` passing `tools/okf-conformance/validate.py --strict`,
+  and a synthetic, offline Substack emit that must also pass `--strict`.
+- **The schema suite now runs in CI.** The worklog workflow gained a
+  "schema and declaration tests" step that runs `tests/test_okf_schema.py`.
+- **Conformance baseline cleared.** `okf-baseline.json` dropped all 33
+  entries it held (33 to 0).
+- **Three review rounds on #368.** Rounds 2 and 3 found the Substack writer
+  still emitting v0.2, the tests sitting below `__main__`, the
+  legacy-pack upgrade gap, folder-index wording, and a 0.3 gate that did not
+  name the license or `--strict`. All were fixed before merge. No scores were
+  recorded for this release. The tests are deterministic and offline and
+  make no model calls.
+
+### Changed
+
 - Declare OKF v0.3 (planning-board #368). `sample-okf` declares
   `okf_version: "0.3"` with `license: MIT` and passes the validator in
   `--strict` mode: it was migrated with second-brain-core's one-pass
