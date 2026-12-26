@@ -167,10 +167,10 @@ Hook rewrite (shell aliases, CI, Cursor rules, Codex `hooks.json`):
 
 ```bash
 # before
-bin/worklog fold | python3 scripts/okf-ticket-link.py emit --bundle knowledge --open-only
+bin/wiki-ticket/worklog fold | python3 scripts/okf-ticket-link.py emit --bundle knowledge --open-only
 
 # after
-bin/worklog fold | python3 path/to/project-knowledge-capture/scripts/pkc_ticket_link.py emit --bundle knowledge --open-only
+bin/wiki-ticket/worklog fold | python3 path/to/project-knowledge-capture/scripts/pkc_ticket_link.py emit --bundle knowledge --open-only
 ```
 
 `okf-ticket-link.py` prints a pointer and exits 2. Do not wrap that stub.

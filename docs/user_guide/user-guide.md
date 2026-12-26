@@ -160,7 +160,7 @@ bundle a failed validate is fail-closed (non-zero).
 This repo is managed with [WikiTicket SDD](https://github.com/SpillwaveSolutions/wiki_ticket_sdd). Map work items into OKF with **PKC**:
 
 ```bash
-bin/worklog fold | python3 path/to/project-knowledge-capture/scripts/pkc_ticket_link.py emit --bundle knowledge --open-only
+bin/wiki-ticket/worklog fold | python3 path/to/project-knowledge-capture/scripts/pkc_ticket_link.py emit --bundle knowledge --open-only
 ```
 
 `scripts/okf-ticket-link.py` in this repo is a stub (moved in 0.8.0).

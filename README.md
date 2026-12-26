@@ -140,7 +140,7 @@ Scaffold a bundle with `/okf-init` (catalogs + knowledge + packs only). Author d
 TicketLink emission lives in PKC:
 
 ```bash
-bin/worklog fold | python3 path/to/project-knowledge-capture/scripts/pkc_ticket_link.py emit --bundle knowledge --open-only
+bin/wiki-ticket/worklog fold | python3 path/to/project-knowledge-capture/scripts/pkc_ticket_link.py emit --bundle knowledge --open-only
 ```
 
 ## What’s included

@@ -71,7 +71,7 @@ is shared across directories.
 `scripts/okf-ticket-link.py` is a stub as of 0.8.0. TicketLink is a **PKC** noun.
 
 ```bash
-bin/worklog fold | python3 path/to/project-knowledge-capture/scripts/pkc_ticket_link.py emit --bundle <bundle> --open-only
+bin/wiki-ticket/worklog fold | python3 path/to/project-knowledge-capture/scripts/pkc_ticket_link.py emit --bundle <bundle> --open-only
 python3 path/to/project-knowledge-capture/scripts/pkc_ticket_link.py emit --bundle <bundle> --id <ULID> --title "..." --github-issue N
 python3 path/to/project-knowledge-capture/scripts/pkc_ticket_link.py emit --bundle <bundle> --dry-run
 ```
@@ -131,18 +131,18 @@ fragment is still curated, a file in no bundle is silently skipped, the
 `PostToolUse` JSON payload on stdin works, malformed stdin is a no-op, and
 non-Markdown is rejected. Silent on success, loud and non-zero on failure.
 
-## `bin/worklog` (WikiTicket SDD)
+## `bin/wiki-ticket/worklog` (WikiTicket SDD)
 
 Repo project management (not OKF-specific):
 
 ```bash
-bin/worklog list
-bin/worklog add "Title" --level task --kind feature --body "what and why"
-bin/worklog update <ulid> --status in_progress
-bin/worklog close <ulid> --status done --resolution "..."
-bin/worklog roadmap-render
-bin/worklog ia-index
-bin/worklog sync          # needs WORKLOG_TICKET_* / adapters/github
+bin/wiki-ticket/worklog list
+bin/wiki-ticket/worklog add "Title" --level task --kind feature --body "what and why"
+bin/wiki-ticket/worklog update <ulid> --status in_progress
+bin/wiki-ticket/worklog close <ulid> --status done --resolution "..."
+bin/wiki-ticket/worklog roadmap-render
+bin/wiki-ticket/worklog ia-index
+bin/wiki-ticket/worklog sync          # needs WORKLOG_TICKET_* / adapters/github
 ```
 
 See [[Worklog-Spec]] and upstream [wiki_ticket_sdd](https://github.com/SpillwaveSolutions/wiki_ticket_sdd).
