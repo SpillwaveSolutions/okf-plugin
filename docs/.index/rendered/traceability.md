@@ -2,6 +2,9 @@
 
 _The evidence chain: plan → item → ticket → code → release, forward and backward. Generated from `docs/.index/_graph.json`; do not edit._
 
+### Upgrade the work log scripts from 0.22.2 to 0.25.3
+`01MAST0VW951Q3FFHMTZ0EGN1P` · status: done
+
 ### Noun-ownership migration guide for existing second brains
 `01M0T3YW1JKDG62D34SJ5YKG4M` · status: done
 - targets: release/v0.8.1

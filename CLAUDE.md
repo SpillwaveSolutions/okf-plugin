@@ -101,7 +101,7 @@ python3 scripts/okf-graph.py orphans sample-okf
 TicketLink emission lives in PKC:
 
 ```bash
-bin/worklog fold | python3 path/to/project-knowledge-capture/scripts/pkc_ticket_link.py emit --bundle knowledge --open-only --dry-run
+bin/wiki-ticket/worklog fold | python3 path/to/project-knowledge-capture/scripts/pkc_ticket_link.py emit --bundle knowledge --open-only --dry-run
 ```
 
 ## When editing the plugin itself

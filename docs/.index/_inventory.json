@@ -15,7 +15,6 @@
    "tag": "v0.3.0",
    "title": "Code Walkthrough 2026-08-01 v0.3.0-release",
    "truth_state": "snapshot",
-   "wiki": "https://github.com/SpillwaveSolutions/okf-plugin/wiki/Code-Walkthrough-2026-08-01_v0.3.0-release",
    "wiki_key": "design/2026-08-01_v0.3.0-release-code-walkthrough"
   },
   {
@@ -33,7 +32,6 @@
    "tag": "v0.3.0",
    "title": "Design Doc 2026-08-01 v0.3.0-release",
    "truth_state": "snapshot",
-   "wiki": "https://github.com/SpillwaveSolutions/okf-plugin/wiki/Design-Doc-2026-08-01_v0.3.0-release",
    "wiki_key": "design/2026-08-01_v0.3.0-release-design-doc"
   },
   {
@@ -51,7 +49,6 @@
    "tag": "v0.3.1",
    "title": "Code Walkthrough 2026-08-02 v0.3.1-release",
    "truth_state": "snapshot",
-   "wiki": "https://github.com/SpillwaveSolutions/okf-plugin/wiki/Code-Walkthrough-2026-08-02_v0.3.1-release",
    "wiki_key": "design/2026-08-02_v0.3.1-release-code-walkthrough"
   },
   {
@@ -69,7 +66,6 @@
    "tag": "v0.3.1",
    "title": "Design Doc 2026-08-02 v0.3.1-release",
    "truth_state": "snapshot",
-   "wiki": "https://github.com/SpillwaveSolutions/okf-plugin/wiki/Design-Doc-2026-08-02_v0.3.1-release",
    "wiki_key": "design/2026-08-02_v0.3.1-release-design-doc"
   },
   {
@@ -87,7 +83,6 @@
    "tag": "v0.3.2",
    "title": "Code Walkthrough 2026-08-03 v0.3.2-release",
    "truth_state": "snapshot",
-   "wiki": "https://github.com/SpillwaveSolutions/okf-plugin/wiki/Code-Walkthrough-2026-08-03_v0.3.2-release",
    "wiki_key": "design/2026-08-03_v0.3.2-release-code-walkthrough"
   },
   {
@@ -105,7 +100,6 @@
    "tag": "v0.3.2",
    "title": "Design Doc 2026-08-03 v0.3.2-release",
    "truth_state": "snapshot",
-   "wiki": "https://github.com/SpillwaveSolutions/okf-plugin/wiki/Design-Doc-2026-08-03_v0.3.2-release",
    "wiki_key": "design/2026-08-03_v0.3.2-release-design-doc"
   },
   {
@@ -121,7 +115,6 @@
    "tag": "v0.3.2",
    "title": "Code Walkthrough",
    "truth_state": "current",
-   "wiki": "https://github.com/SpillwaveSolutions/okf-plugin/wiki/Code-Walkthrough",
    "wiki_key": "design/current-code-walkthrough"
   },
   {
@@ -137,7 +130,6 @@
    "tag": "v0.3.2",
    "title": "Design Doc",
    "truth_state": "current",
-   "wiki": "https://github.com/SpillwaveSolutions/okf-plugin/wiki/Design-Doc",
    "wiki_key": "design/current-design-doc"
   },
   {
@@ -147,7 +139,6 @@
    "source": "docs/user_guide/cli-reference.md",
    "title": "CLI Reference",
    "truth_state": "current",
-   "wiki": "https://github.com/SpillwaveSolutions/okf-plugin/wiki/CLI-Reference",
    "wiki_key": "cli-reference"
   },
   {
@@ -166,7 +157,6 @@
    "source": "docs/user_guide/plugin-guide.md",
    "title": "Plugin Guide",
    "truth_state": "current",
-   "wiki": "https://github.com/SpillwaveSolutions/okf-plugin/wiki/Plugin-Guide",
    "wiki_key": "plugin-guide"
   },
   {
@@ -176,7 +166,6 @@
    "source": "docs/user_guide/user-guide.md",
    "title": "User Guide",
    "truth_state": "current",
-   "wiki": "https://github.com/SpillwaveSolutions/okf-plugin/wiki/User-Guide",
    "wiki_key": "user-guide"
   },
   {
@@ -186,7 +175,6 @@
    "source": "docs/wiki-home.md",
    "title": "OKF Graph Engineering Plugin",
    "truth_state": "current",
-   "wiki": "https://github.com/SpillwaveSolutions/okf-plugin/wiki/Home",
    "wiki_key": "home"
   },
   {
@@ -211,7 +199,6 @@
    "status": "completed",
    "title": "Adopt WikiTicket SDD for okf-plugin",
    "truth_state": "current",
-   "wiki": "https://github.com/SpillwaveSolutions/okf-plugin/wiki/Plan-wiki-ticket-adoption",
    "wiki_key": "plan/2026-07-29-wiki-ticket-adoption"
   },
   {
@@ -233,7 +220,6 @@
    "status": "completed",
    "title": "v0.3.0 \u2014 fix the plumbing, add the net",
    "truth_state": "current",
-   "wiki": "https://github.com/SpillwaveSolutions/okf-plugin/wiki/Plan-v030-plumbing-and-tests",
    "wiki_key": "plan/2026-08-01-v030-plumbing-and-tests"
   },
   {
@@ -258,7 +244,6 @@
    "status": "completed",
    "title": "v0.3.1 \u2014 correctness cleanup and traceability backfill",
    "truth_state": "current",
-   "wiki": "https://github.com/SpillwaveSolutions/okf-plugin/wiki/Plan-v031-correctness-and-traceability",
    "wiki_key": "plan/2026-08-02-v031-correctness-and-traceability"
   },
   {
@@ -281,20 +266,18 @@
    "status": "completed",
    "title": "Upgrade the vendored worklog tooling to 0.22.2",
    "truth_state": "current",
-   "wiki": "https://github.com/SpillwaveSolutions/okf-plugin/wiki/Plan-worklog-0-22-2-upgrade",
    "wiki_key": "plan/2026-08-07-worklog-0-22-2-upgrade"
   },
   {
    "canonical_key": "roadmap",
    "doc_type": "roadmap",
-   "generated_at": "2026-08-24T15:55:50Z",
-   "git_hash": "5425b7b",
+   "generated_at": "2026-12-26T18:32:45Z",
+   "git_hash": "70148da",
    "slug": "roadmap",
    "source": "docs/roadmap.md",
-   "source_hash": "a739063a",
+   "source_hash": "cef7077d",
    "title": "Roadmap",
    "truth_state": "current",
-   "wiki": "https://github.com/SpillwaveSolutions/okf-plugin/wiki/Roadmap",
    "wiki_key": "roadmap"
   },
   {
@@ -311,7 +294,6 @@
    "superseded_by": "roadmap-snapshot/2026-08-02_v0.3.1-release",
    "title": "Roadmap",
    "truth_state": "snapshot",
-   "wiki": "https://github.com/SpillwaveSolutions/okf-plugin/wiki/Roadmap-2026-08-01_v0.3.0-release",
    "wiki_key": "roadmap-snapshot/2026-08-01_v0.3.0-release"
   },
   {
@@ -329,7 +311,6 @@
    "supersedes": "roadmap-snapshot/2026-08-01_v0.3.0-release",
    "title": "Roadmap",
    "truth_state": "snapshot",
-   "wiki": "https://github.com/SpillwaveSolutions/okf-plugin/wiki/Roadmap-2026-08-02_v0.3.1-release",
    "wiki_key": "roadmap-snapshot/2026-08-02_v0.3.1-release"
   },
   {
@@ -346,7 +327,6 @@
    "supersedes": "roadmap-snapshot/2026-08-02_v0.3.1-release",
    "title": "Roadmap",
    "truth_state": "snapshot",
-   "wiki": "https://github.com/SpillwaveSolutions/okf-plugin/wiki/Roadmap-2026-08-03_v0.3.2-release",
    "wiki_key": "roadmap-snapshot/2026-08-03_v0.3.2-release"
   },
   {
@@ -356,7 +336,6 @@
    "source": "docs/worklog-spec.md",
    "title": "Worklog Spec",
    "truth_state": "current",
-   "wiki": "https://github.com/SpillwaveSolutions/okf-plugin/wiki/Worklog-Spec",
    "wiki_key": "spec"
   }
  ],
