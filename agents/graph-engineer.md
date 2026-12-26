@@ -50,8 +50,8 @@ This plugin owns **Catalog** and **ContextPack** only. Hand domain nouns to the 
 TicketLink is a **PKC** noun.
 
 ```bash
-# bin/worklog is repo-local (worklog-enabled repos only), not part of this plugin.
-bin/worklog fold | python3 path/to/project-knowledge-capture/scripts/pkc_ticket_link.py emit --bundle <bundle> --open-only
+# bin/wiki-ticket/worklog is repo-local (worklog-enabled repos only), not part of this plugin.
+bin/wiki-ticket/worklog fold | python3 path/to/project-knowledge-capture/scripts/pkc_ticket_link.py emit --bundle <bundle> --open-only
 ```
 
 ## Output

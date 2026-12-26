@@ -18,12 +18,19 @@ import glob
 import json
 import os
 import re
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fold import fold, CLOSED_STATUSES
 
-LEDGER = ".work/published.json"
+LEDGER = ".work/published.jsonl"  # folded via published.load(); leftover .json is a read fallback
+# Full history, archive included. Compaction evicts closed snapshots from
+# done.jsonl into archive.jsonl; a todo+done fold forgets those items, so
+# every plan they belonged to flips back to "planned" and the nightly
+# compaction PR fails pre-commit on sidecar drift. Derived IA metadata must
+# not depend on where compaction happened to file an item.
+LOG_PATHS = (".work/todo.jsonl", ".work/done.jsonl", ".work/archive.jsonl")
 INDEX_DIR = "docs/.index"
 INVENTORY = os.path.join(INDEX_DIR, "_inventory.json")
 
@@ -110,7 +117,7 @@ def _scalar(v):
             if sep:
                 out[pk.strip()] = _scalar(pv.strip())
         return out
-    if re.fullmatch(r"-?\d+", v):
+    if re.fullmatch(r"-?(0|[1-9]\d*)", v):  # 03087172 stays a str (#209)
         return int(v)
     if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
         return v[1:-1]
@@ -136,11 +143,11 @@ def dump_simple_yaml(meta):
         elif v is None:
             out.append("%s: null" % k)
         elif isinstance(v, str) and re.fullmatch(r"-?\d+", v):
-            # Round-trip safety: _scalar() turns an all-digit string back
-            # into an int, so writing it bare loses the type and, with a
-            # leading zero, the value ("0123456" -> 123456). Quoting reaches
-            # _scalar's quote-strip branch first. Matters most for git shas,
-            # where a corrupted value still looks like a sha.
+            # Round-trip safety: _scalar() turns an all-digit string without
+            # a leading zero back into an int, so writing it bare loses the
+            # type ("1234567" -> 1234567); a leading zero now stays a string
+            # (#209). Quoting reaches _scalar's quote-strip branch first.
+            # Matters most for git shas, which must stay strings.
             out.append('%s: "%s"' % (k, v))
         else:
             out.append("%s: %s" % (k, v))
@@ -176,12 +183,20 @@ def classify(path):
         return "roadmap-snapshot"
     if p.startswith("docs/status/"):
         return "status"
-    if p.startswith("docs/designs/"):
+    # Consumer repos store design docs under docs/design/ (singular). This
+    # plugin's own tree uses docs/designs/ (plural). Matching only the
+    # plural silently skipped the whole class: ia-inventory reported a
+    # healthy count for everything else, with design:0 and no warning (#377).
+    if p.startswith("docs/design/") or p.startswith("docs/designs/"):
         return "design"
     if p.startswith("docs/adr/"):
         return "adr"
-    if p.startswith("docs/user_guide/") or p in ("docs/wiki-home.md",
-                                                 "docs/worklog-spec.md"):
+    # docs/project_notes/ holds dated cut notes. They are not their own
+    # type: they are guides — readable documents with a title — so they
+    # reach the inventory and the publish manifest instead of vanishing
+    # the way an unclassified path does (#377 follow-on).
+    if p.startswith("docs/user_guide/") or p.startswith("docs/project_notes/") \
+            or p in ("docs/wiki-home.md", "docs/worklog-spec.md"):
         return "guide"
     return None
 
@@ -222,11 +237,17 @@ def derive_canonical_key(path):
 
 
 def load_ledger(path=LEDGER):
-    try:
-        with open(path, encoding="utf-8") as fh:
-            return json.load(fh)
-    except FileNotFoundError:
-        return {}
+    """Folded JSONL ledger. A leftover published.json is a read-only fallback
+    so tests and old clones still resolve keys until the first write migrates."""
+    import published as pub
+    if path not in (LEDGER, pub.JSONL, pub.JSON, None):
+        try:
+            with open(path, encoding="utf-8") as fh:
+                data = json.load(fh)
+            return data if isinstance(data, dict) else {}
+        except FileNotFoundError:
+            return {}
+    return pub.load()
 
 
 def resolve_key(path, ledger):
@@ -257,6 +278,26 @@ def read_sidecar(wiki_key):
         return {}
 
 
+def last_touch_sha(path):
+    """Commit that last touched `path`, or None.
+
+    Fallback only. git_hash is supposed to be the commit the document was
+    *written against*, which a document cannot know after the fact. When a
+    frozen design never recorded one, the last-touch sha is the least-wrong
+    stamp the normalizer can write so ia-inventory --check stops blocking
+    the commit on `missing git_hash` (#377 follow-on). Never called from
+    the regenerate-and-diff path (invariant 32).
+    """
+    try:
+        p = subprocess.run(
+            ["git", "log", "-1", "--format=%H", "--", path],
+            capture_output=True, text=True)
+        sha = (p.stdout or "").strip()
+        return sha or None
+    except OSError:
+        return None
+
+
 def write_sidecar(wiki_key, meta):
     path = sidecar_path(wiki_key)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -268,9 +309,10 @@ def write_sidecar(wiki_key, meta):
 
 def doc_paths():
     pats = ("docs/plans/*.md", "docs/roadmap.md", "docs/roadmap/*.md",
-            "docs/status/*.md", "docs/designs/*.md", "docs/adr/*.md",
-            "docs/user_guide/*.md", "docs/wiki-home.md",
-            "docs/worklog-spec.md")
+            "docs/status/*.md", "docs/designs/*.md", "docs/design/*.md",
+            "docs/adr/*.md",
+            "docs/user_guide/*.md", "docs/project_notes/*.md",
+            "docs/wiki-home.md", "docs/worklog-spec.md")
     out = []
     for pat in pats:
         out.extend(glob.glob(pat))
@@ -311,7 +353,7 @@ def build_records(ledger=None, paths=None, fold_paths=None,
     normalizer only ever adds what the artifact could not say."""
     ledger = load_ledger() if ledger is None else ledger
     paths = doc_paths() if paths is None else paths
-    fr = fold(fold_paths or (".work/todo.jsonl", ".work/done.jsonl"))
+    fr = fold(fold_paths or LOG_PATHS)
     records = {}
     for path in paths:
         doc_type = classify(path)
@@ -510,6 +552,10 @@ def desired_sidecar(rec, existing):
             side[f] = rec[f]
     if rec["doc_type"] == "plan" and "items" not in fm and "items" not in side:
         side["items"] = []   # legacy pre-worklog plan: nothing was tracked
+    # Frozen design docs require git_hash. The artifact usually carries it
+    # in frontmatter; when it does not, the sidecar is the fill (#377).
+    if rec["doc_type"] == "design" and rec.get("git_hash"):
+        side["git_hash"] = rec["git_hash"]
     return side
 
 
@@ -585,6 +631,8 @@ def normalize(check=False):
                                "run: worklog roadmap-render")
             continue
         if is_frozen(rec):
+            if rec["doc_type"] == "design" and not rec.get("git_hash"):
+                rec["git_hash"] = last_touch_sha(rec["source"])
             existing = read_sidecar(key)
             want = desired_sidecar(rec, existing)
             if want != existing:
@@ -603,7 +651,7 @@ def normalize(check=False):
                 if not check:
                     ensure_front_matter_fields(rec["source"], fields)
     # ledger self-description (§5.3): additive fields on existing entries
-    dirty = False
+    dirty_keys = []
     for key, entry in ledger.items():
         rec = records.get(key)
         if not rec:
@@ -615,9 +663,9 @@ def normalize(check=False):
         if any(entry.get(k) != v for k, v in want.items()):
             changes.append("ledger %s" % key)
             entry.update(want)
-            dirty = True
-    if dirty and not check:
-        with open(LEDGER, "w", encoding="utf-8") as fh:
-            json.dump(ledger, fh, indent=2, sort_keys=True)
-            fh.write("\n")
+            dirty_keys.append((key, want))
+    if dirty_keys and not check:
+        import published as pub
+        for key, want in dirty_keys:
+            pub.record(key, want, actor="ia")
     return changes

@@ -1195,6 +1195,11 @@
    "status": "done",
    "title": "Noun-ownership migration guide for existing second brains"
   },
+  "item/01MAST0VW951Q3FFHMTZ0EGN1P": {
+   "doc_type": "item",
+   "status": "done",
+   "title": "Upgrade the work log scripts from 0.22.2 to 0.25.3"
+  },
   "plan/2026-07-29-wiki-ticket-adoption": {
    "doc_type": "plan",
    "source": "docs/plans/2026-07-29-wiki-ticket-adoption.md",

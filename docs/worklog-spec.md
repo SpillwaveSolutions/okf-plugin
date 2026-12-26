@@ -28,16 +28,16 @@ This page is a **project-local pointer**, not a fork of the full spec.
 | Config | `.work/config.yml` (GitHub Issues + github-wiki) |
 | Roadmap | `docs/roadmap.md` (generated) |
 | Plans | `docs/plans/` |
-| CLI | `bin/worklog` |
+| CLI | `bin/wiki-ticket/worklog` |
 | Publish ledger | `.work/published.json` |
 
 ### Day-to-day
 
 ```bash
-bin/worklog list
-bin/worklog add "Title" --level task --kind feature --body "what and why"
-bin/worklog roadmap-render
-bin/worklog ia-index
+bin/wiki-ticket/worklog list
+bin/wiki-ticket/worklog add "Title" --level task --kind feature --body "what and why"
+bin/wiki-ticket/worklog roadmap-render
+bin/wiki-ticket/worklog ia-index
 ```
 
 Commits should reference a worklog ULID or `#issue`. Prefer feature branches (hooks reject direct commits on `main`).

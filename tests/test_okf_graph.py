@@ -643,7 +643,7 @@ def test_released_in_is_a_known_rel():
     per edge, which is one per shipped work item — enough noise to make filtering
     validate output a habit, which is how a real warning gets missed. The repo
     already models releases on the worklog side (`milestone` -> `targets
-    release/*` in bin/ia_graph.py); this gives bundles a way to say the same
+    release/*` in bin/wiki-ticket/ia_graph.py); this gives bundles a way to say the same
     thing."""
     assert "released_in" in g.KNOWN_RELS
 
