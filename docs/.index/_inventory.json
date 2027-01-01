@@ -271,11 +271,11 @@
   {
    "canonical_key": "roadmap",
    "doc_type": "roadmap",
-   "generated_at": "2026-12-26T18:32:45Z",
-   "git_hash": "70148da",
+   "generated_at": "2027-01-01T14:49:25Z",
+   "git_hash": "e4a41f1",
    "slug": "roadmap",
    "source": "docs/roadmap.md",
-   "source_hash": "cef7077d",
+   "source_hash": "6d182027",
    "title": "Roadmap",
    "truth_state": "current",
    "wiki_key": "roadmap"
